@@ -1,0 +1,56 @@
+{
+  "name": "deltaops",
+  "version": "2.0.0",
+  "description": "DeltaOps — universal enterprise change-remediation system for UiPath AgentHack Maestro Case",
+  "license": "MIT",
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "setup:maestro": "python scripts/setup_maestro.py",
+    "setup:cli": "npm install -g @uipath/cli",
+    "uip": "node scripts/uip.js",
+    "skills:install": "node scripts/uip.js skills install --agent cursor --local",
+    "skills:install:codex": "node scripts/uip.js skills install --agent codex --local",
+    "skills:install:all": "node scripts/uip.js skills install --local",
+    "skills:update": "node scripts/uip.js skills update --agent cursor --local",
+    "login": "node scripts/uip.js login",
+    "login:status": "node scripts/uip.js login status",
+    "maestro:validate": "python scripts/sync_studio_caseplan.py",
+    "verify": "python scripts/verify_uipath_cli.py",
+    "solution:pack": "python scripts/pack_solution.py",
+    "solution:validate": "python scripts/validate_solution.py",
+    "studio:upload": "python scripts/studio_upload.py",
+    "studio:open": "python scripts/studio_upload.py --open",
+    "studio:local": "powershell -ExecutionPolicy Bypass -File scripts/open_local_studio.ps1",
+    "case:pack": "node scripts/uip.js maestro case pack uipath/solution/DeltaOps/DeltaOpsMaestroCase outputs/case-pack --name DeltaOpsMaestroCase --version 2.0.0",
+    "studio:sync": "python scripts/enrich_studio_caseplan.py && python scripts/sync_studio_caseplan.py && python scripts/studio_upload.py --force",
+    "cloud:readiness": "python scripts/cloud_readiness.py",
+    "cloud:publish": "node scripts/uip.js solution publish outputs/solution-pack/DeltaOps_2.0.0.zip",
+    "cloud:deploy": "node scripts/uip.js solution deploy run",
+    "demo": "python -m agents.case_runner.main && python -m pytest -q",
+    "universal": "python -m agents.universal_runner.main",
+    "universal:list": "python -m agents.universal_runner.main --list",
+    "codex:generate": "python scripts/generate_codex_prompts.py",
+    "codex:prompts": "python scripts/codex_workflow.py --list",
+    "codex:workflow": "python scripts/codex_workflow.py --case-id DOP-2026-001",
+    "codex:run": "python -m agents.codex_runner.main",
+    "submission:verify": "python scripts/submission_verify.py",
+    "labs:status": "python scripts/record_labs_status.py --status pending",
+    "start": "python scripts/start_server.py",
+    "test": "python scripts/run_tests.py"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "uipath",
+    "maestro-case",
+    "agenthack",
+    "coding-agents",
+    "change-remediation",
+    "deltaops"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/deltaops"
+  }
+}
