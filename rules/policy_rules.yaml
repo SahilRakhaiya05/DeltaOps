@@ -1,0 +1,33 @@
+policy_registry:
+  banking_kyc:
+    display_name: Banking KYC
+    active_rule_file: rules/kyc_policy.yaml
+    automations: [CustomerOnboardingBot, KYC_Agent]
+  banking_credit:
+    display_name: Banking Credit
+    active_rule_file: rules/credit_policy.yaml
+    automations: [LoanDecisionBot]
+  procurement:
+    display_name: Procurement
+    active_rule_file: rules/procurement_policy.yaml
+    automations: [ProcurementApprovalBot]
+  hr:
+    display_name: HR Onboarding
+    active_rule_file: rules/hr_policy.yaml
+    automations: [EmployeeOnboardingBot]
+  tax_gst:
+    display_name: Tax / GST
+    active_rule_file: rules/tax_policy.yaml
+    automations: [GSTComplianceBot]
+  insurance_claims:
+    display_name: Insurance Claims
+    active_rule_file: rules/insurance_policy.yaml
+    automations: [ClaimsSettlementBot]
+  healthcare_prior_auth:
+    display_name: Healthcare Prior Auth
+    active_rule_file: rules/healthcare_policy.yaml
+    automations: [PriorAuthAgent]
+  security_access:
+    display_name: Security Access
+    active_rule_file: rules/security_policy.yaml
+    automations: [AccessProvisioningBot]

@@ -1,0 +1,19 @@
+policy_id: KYC-001
+version: 1.0.0
+domain: banking_kyc
+currency: INR
+enhanced_kyc:
+  monthly_volume_threshold: 1000000
+  high_risk_countries:
+    - IR
+    - KP
+    - SY
+    - RU
+  required_documents:
+    - identity_proof
+    - address_proof
+    - source_of_funds
+routing:
+  standard_action: standard_onboarding
+  enhanced_action: enhanced_kyc_review
+  exception_action: document_exception
