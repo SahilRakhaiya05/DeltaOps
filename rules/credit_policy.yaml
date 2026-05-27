@@ -1,0 +1,14 @@
+policy_id: CREDIT-001
+version: 1.0.0
+domain: banking_credit
+currency: INR
+credit_risk:
+  max_unsecured_exposure: 2000000
+  min_credit_score: 650
+  high_risk_sectors:
+    - gambling
+    - crypto
+routing:
+  standard_action: auto_approve
+  review_action: manual_credit_review
+  decline_action: decline_application
