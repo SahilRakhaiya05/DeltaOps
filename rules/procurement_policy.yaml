@@ -1,0 +1,11 @@
+policy_id: PROC-001
+version: 1.0.0
+domain: procurement
+currency: INR
+approval:
+  director_threshold: 500000
+  manager_threshold: 100000
+routing:
+  standard_action: manager_approval
+  elevated_action: director_approval
+  exception_action: procurement_exception
