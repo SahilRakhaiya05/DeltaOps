@@ -1,0 +1,14 @@
+policy_id: HR-001
+version: 1.0.0
+domain: hr
+onboarding:
+  background_check_required: true
+  required_documents:
+    - identity_proof
+    - employment_contract
+    - tax_forms
+  provisioning_delay_days: 0
+routing:
+  standard_action: provision_access
+  hold_action: hold_pending_verification
+  exception_action: hr_exception
