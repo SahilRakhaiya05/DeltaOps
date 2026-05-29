@@ -1,0 +1,11 @@
+policy_id: TAX-001
+version: 1.0.0
+domain: tax_gst
+currency: INR
+gst:
+  registration_threshold_inr: 2000000
+  default_rate_percent: 18
+routing:
+  standard_action: standard_gst
+  registration_action: mandatory_registration
+  interstate_action: igst_applicable
