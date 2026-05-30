@@ -1,0 +1,10 @@
+policy_id: HC-001
+version: 1.0.0
+domain: healthcare_prior_auth
+currency: INR
+prior_auth:
+  procedure_cost_threshold_inr: 50000
+routing:
+  auto_action: auto_approve
+  prior_auth_action: prior_auth_required
+  clinical_action: clinical_review
