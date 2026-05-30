@@ -1,0 +1,11 @@
+policy_id: INS-001
+version: 1.0.0
+domain: insurance_claims
+currency: INR
+claims:
+  auto_settlement_limit_inr: 100000
+  fraud_review_threshold: 0.7
+routing:
+  auto_action: auto_settle
+  manual_action: manual_settlement
+  fraud_action: fraud_investigation
