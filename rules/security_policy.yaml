@@ -1,0 +1,13 @@
+policy_id: SEC-001
+version: 1.0.0
+domain: security_access
+access_control:
+  privileged_roles:
+    - admin
+    - root
+    - superuser
+  mfa_required_for_privileged: true
+routing:
+  grant_action: grant_access
+  deny_action: deny_access
+  escalate_action: escalate_access
