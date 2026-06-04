@@ -1,0 +1,4 @@
+control_id,process_id,control_name,description,rule_reference
+CTRL-001,PROC-001,KYC Eligibility Check,Determines standard vs enhanced KYC routing,rules/kyc_policy.yaml
+CTRL-002,PROC-001,Document Completeness,Validates required onboarding documents,rules/kyc_policy.yaml
+CTRL-003,PROC-002,Credit Risk Assessment,Evaluates borrower creditworthiness,rules/credit_policy.yaml

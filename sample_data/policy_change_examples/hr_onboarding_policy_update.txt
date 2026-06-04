@@ -1,0 +1,6 @@
+HR Onboarding Policy Update — Effective 2026-09-01
+
+All new hires must complete background verification before system access is provisioned.
+
+Owner: HROps
+Domain: hr

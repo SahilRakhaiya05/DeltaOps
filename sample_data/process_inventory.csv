@@ -1,0 +1,9 @@
+process_id,process_name,domain,owner,customer_facing,regulated,description
+PROC-001,Customer Onboarding,banking_kyc,OnboardingOps,true,true,Onboards new retail and business banking customers
+PROC-002,Loan Decisioning,banking_credit,CreditOps,true,true,Evaluates loan applications
+PROC-003,Vendor Procurement,procurement,ProcurementOps,false,false,Routes purchase requests and approvals
+PROC-004,Employee Onboarding,hr,HROps,false,false,Collects documents and provisions access
+PROC-005,GST Compliance,tax_gst,TaxOps,false,true,Manages GST registration and filing
+PROC-006,Insurance Claims,insurance_claims,ClaimsOps,true,true,Processes and settles insurance claims
+PROC-007,Prior Authorization,healthcare_prior_auth,ClinicalOps,true,true,Prior auth for medical procedures
+PROC-008,Access Provisioning,security_access,SecurityOps,false,true,Provisions system access with security controls

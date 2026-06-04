@@ -1,0 +1,7 @@
+Insurance Claims Policy Update — Effective 2026-09-01
+
+Claims above INR 100,000 require manual settlement review.
+Fraud score above 0.7 triggers investigation workflow.
+
+Owner: ClaimsOps
+Domain: insurance_claims

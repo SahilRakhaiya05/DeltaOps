@@ -1,0 +1,7 @@
+Healthcare Prior Authorization Update — Effective 2026-10-01
+
+Medical procedures costing above INR 50,000 require prior authorization.
+Experimental procedures require clinical review regardless of cost.
+
+Owner: ClinicalOps
+Domain: healthcare_prior_auth

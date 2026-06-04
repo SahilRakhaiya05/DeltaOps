@@ -1,0 +1,10 @@
+Enhanced KYC Policy Update — Effective 2026-07-15
+
+Customers with monthly transaction volume above INR 1,000,000 or high-risk country exposure must go through enhanced KYC before onboarding.
+
+All onboarding flows must collect identity proof, address proof, and source of funds. Missing required documents must create an exception for manual review.
+
+Low-risk customers with complete documentation may continue standard onboarding.
+
+Owner: ComplianceOps
+Domain: banking_kyc

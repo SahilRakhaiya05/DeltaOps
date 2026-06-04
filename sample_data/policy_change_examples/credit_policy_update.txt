@@ -1,0 +1,8 @@
+Credit Policy Update — Effective 2026-08-01
+
+Unsecured loan exposure above INR 2,000,000 requires manual credit review.
+Applications with credit score below 650 must be declined.
+High-risk sector exposure (gambling, crypto) routes to senior credit officer.
+
+Owner: CreditOps
+Domain: banking_credit

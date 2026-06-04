@@ -1,0 +1,10 @@
+automation_id,name,process_id,type,owner,risk_level,rule_files,test_files,status
+AUTO-001,CustomerOnboardingBot,PROC-001,RPA+Rules,OnboardingOps,High,rules/kyc_policy.yaml,tests/test_kyc_policy.py,Active
+AUTO-002,KYC_Agent,PROC-001,AI Agent,ComplianceOps,High,rules/kyc_policy.yaml,tests/test_kyc_policy.py,Active
+AUTO-003,LoanDecisionBot,PROC-002,RPA+AI,CreditOps,High,rules/credit_policy.yaml,tests/test_credit_policy.py,Active
+AUTO-004,ProcurementApprovalBot,PROC-003,RPA,ProcurementOps,Medium,rules/procurement_policy.yaml,tests/test_procurement_policy.py,Active
+AUTO-005,EmployeeOnboardingBot,PROC-004,RPA,HROps,Medium,rules/hr_policy.yaml,tests/test_hr_policy.py,Active
+AUTO-006,GSTComplianceBot,PROC-005,RPA,TaxOps,High,rules/tax_policy.yaml,tests/test_tax_policy.py,Active
+AUTO-007,ClaimsSettlementBot,PROC-006,RPA+AI,ClaimsOps,High,rules/insurance_policy.yaml,tests/test_insurance_policy.py,Active
+AUTO-008,PriorAuthAgent,PROC-007,AI Agent,ClinicalOps,High,rules/healthcare_policy.yaml,tests/test_healthcare_policy.py,Active
+AUTO-009,AccessProvisioningBot,PROC-008,RPA,SecurityOps,High,rules/security_policy.yaml,tests/test_security_policy.py,Active

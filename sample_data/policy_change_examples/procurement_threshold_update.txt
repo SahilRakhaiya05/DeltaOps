@@ -1,0 +1,6 @@
+Procurement Approval Threshold Update — Effective 2026-08-01
+
+Purchase requests above INR 500,000 require director-level approval before vendor selection.
+
+Owner: ProcurementOps
+Domain: procurement

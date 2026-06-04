@@ -1,0 +1,7 @@
+Security Access Control Update — Effective 2026-06-15
+
+Privileged roles (admin, root, superuser) require MFA before access grant.
+Off-hours access requests require manager approval.
+
+Owner: SecurityOps
+Domain: security_access

@@ -1,0 +1,7 @@
+GST Policy Update — Effective 2026-07-01
+
+Businesses with annual revenue above INR 2,000,000 must register for GST.
+Interstate B2B supplies require IGST at 18%.
+
+Owner: TaxOps
+Domain: tax_gst
