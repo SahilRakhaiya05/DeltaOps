@@ -1,0 +1,469 @@
+{
+  "casePlanName": "DeltaOps",
+  "version": "2.1.0",
+  "description": "Universal enterprise change-remediation — policy, regulation, and SOP updates to tested automation patches",
+  "documentation": {
+    "maestroCaseIntro": "https://docs.uipath.com/maestro/automation-cloud/latest/user-guide/introduction-to-maestro-case",
+    "primarySecondaryStages": "https://docs.uipath.com/maestro/automation-cloud/latest/user-guide/how-to-model-primary-secondary-stages",
+    "codedAgents": "https://docs.uipath.com/agents/automation-cloud/latest/user-guide/about-coded-agents",
+    "actionCenter": "https://docs.uipath.com/action-center/automation-cloud/latest/user-guide/introduction",
+    "dataFabric": "https://docs.uipath.com/data-service/automation-cloud/latest/user-guide/about-data-service",
+    "codingAgentsCli": "https://docs.uipath.com/uipath-cli/standalone/latest/user-guide/coding-agents"
+  },
+  "metadata": {
+    "track": "UiPath Maestro Case",
+    "hackathon": "AgentHack 2026",
+    "primaryDomain": "banking_kyc",
+    "universalDomains": [
+      "banking_kyc",
+      "banking_credit",
+      "procurement",
+      "hr",
+      "tax_gst",
+      "insurance_claims",
+      "healthcare_prior_auth",
+      "security_access"
+    ],
+    "codingAgentSkills": [
+      "uipath-maestro-case",
+      "uipath-api-workflow",
+      "uipath-agents",
+      "uipath-platform",
+      "uipath-human-in-the-loop",
+      "uipath-solution"
+    ],
+    "caseManagerAgent": "DeltaOps Case Manager",
+    "caseApp": "OutOfTheBox"
+  },
+  "caseKey": {
+    "systemKeyPrefix": "DOP",
+    "externalKeyField": "case_id",
+    "example": "DOP-2026-001"
+  },
+  "caseEntity": {
+    "source": "DataFabric",
+    "schemaPath": "uipath/data-fabric/entities/PolicyChangeCase.json",
+    "relatedEntities": [
+      "Obligation",
+      "AffectedAutomation",
+      "PatchArtifact",
+      "TestRun"
+    ]
+  },
+  "slas": {
+    "case": {
+      "dueInBusinessDays": 5,
+      "atRiskThresholdPercent": 80,
+      "breachAction": "escalate_to_compliance_lead",
+      "pauseOnHumanReview": true
+    },
+    "stages": {
+      "intake": {"dueHours": 4, "atRiskHours": 3},
+      "obligations": {"dueHours": 8, "atRiskHours": 6},
+      "impact": {"dueHours": 8, "atRiskHours": 6},
+      "remediation": {"dueHours": 12, "atRiskHours": 10},
+      "patch": {"dueHours": 24, "atRiskHours": 20},
+      "validate": {"dueHours": 8, "atRiskHours": 6},
+      "govern": {"dueHours": 48, "atRiskHours": 40},
+      "deploy": {"dueHours": 12, "atRiskHours": 10},
+      "audit": {"dueHours": 8, "atRiskHours": 6}
+    }
+  },
+  "fields": [
+    {"name": "case_id", "type": "Text", "required": true, "entityField": "case_id"},
+    {"name": "title", "type": "Text", "required": true, "entityField": "title"},
+    {"name": "domain", "type": "Choice", "options": ["banking_kyc", "banking_credit", "procurement", "hr", "tax_gst", "insurance_claims", "healthcare_prior_auth", "security_access"]},
+    {"name": "source_type", "type": "Choice", "options": ["email", "upload", "api", "manual"]},
+    {"name": "raw_policy_text", "type": "LongText", "required": true, "entityField": "raw_text"},
+    {"name": "deadline", "type": "Date", "entityField": "deadline"},
+    {"name": "status", "type": "Choice", "entityField": "status"},
+    {"name": "risk_score", "type": "Number", "entityField": "risk_score"},
+    {"name": "risk_level", "type": "Choice", "options": ["Low", "Medium", "High", "Critical"], "entityField": "risk_level"},
+    {"name": "impacted_automations", "type": "JSON", "entityRelation": "AffectedAutomation"},
+    {"name": "patch_summary", "type": "LongText", "entityRelation": "PatchArtifact"},
+    {"name": "test_result", "type": "JSON", "entityRelation": "TestRun"},
+    {"name": "approval_decision", "type": "Choice", "options": ["Approved", "Rejected", "Escalated"]},
+    {"name": "audit_pack_url", "type": "Text"},
+    {"name": "owner", "type": "Text", "entityField": "owner"},
+    {"name": "retry_count", "type": "Number", "default": 0}
+  ],
+  "stages": [
+    {
+      "id": "intake",
+      "name": "Intake",
+      "kind": "primary",
+      "required": true,
+      "slaRef": "intake",
+      "tasks": [
+        {
+          "id": "parse-intake",
+          "name": "Parse Policy Change",
+          "type": "AIAgent",
+          "executionMode": "sequential",
+          "runOnlyOnce": true,
+          "agent": "Change Intake Agent",
+          "promptFile": "agent_builder_prompts/change_intake_agent.md"
+        }
+      ],
+      "entryRule": {"when": "CaseCreated", "if": null, "action": "startStage"},
+      "completeRule": {"when": "TaskCompleted", "if": "task.id == 'parse-intake'", "action": "completeStage"},
+      "exitStatus": "IntakeParsed"
+    },
+    {
+      "id": "obligations",
+      "name": "Understand Change",
+      "kind": "primary",
+      "required": true,
+      "slaRef": "obligations",
+      "tasks": [
+        {
+          "id": "extract-obligations",
+          "name": "Extract Obligations",
+          "type": "AIAgent",
+          "executionMode": "sequential",
+          "agent": "Obligation Extraction Agent",
+          "promptFile": "agent_builder_prompts/obligation_extraction_agent.md"
+        }
+      ],
+      "completeRule": {"when": "TaskCompleted", "if": "obligations.count > 0", "action": "completeStage"},
+      "exitRule": {"when": "TaskCompleted", "if": "obligations.count == 0", "action": "completeCase", "outcome": "informational"},
+      "exitStatus": "ObligationsExtracted"
+    },
+    {
+      "id": "impact",
+      "name": "Map Impact",
+      "kind": "primary",
+      "required": true,
+      "slaRef": "impact",
+      "tasks": [
+        {
+          "id": "map-impact",
+          "name": "Impact Mapping Agent",
+          "type": "APIWorkflow",
+          "executionMode": "sequential",
+          "workflowFile": "uipath/api-workflows/impact-mapping.json",
+          "codedAgentFallback": {
+            "runtime": "Python",
+            "package": "uipath/coded-agents",
+            "entrypoint": "impact_agent",
+            "cliFallback": "python -m agents.impact_agent.main"
+          },
+          "endpoint": "POST /impact"
+        }
+      ],
+      "exitStatus": "ImpactMapped"
+    },
+    {
+      "id": "remediation",
+      "name": "Plan Remediation",
+      "kind": "primary",
+      "required": true,
+      "slaRef": "remediation",
+      "tasks": [
+        {
+          "id": "plan-remediation",
+          "name": "Remediation Planner",
+          "type": "AIAgent",
+          "executionMode": "sequential",
+          "agent": "Remediation Planner",
+          "promptFile": "agent_builder_prompts/remediation_planner_agent.md"
+        }
+      ],
+      "exitStatus": "RemediationPlanned"
+    },
+    {
+      "id": "patch",
+      "name": "Patch with Coding Agent",
+      "kind": "primary",
+      "required": true,
+      "slaRef": "patch",
+      "tasks": [
+        {
+          "id": "coding-agent-patch",
+          "name": "Apply Policy Patch",
+          "type": "ExternalAgent",
+          "executionMode": "sequential",
+          "agents": ["codex", "cursor", "claude", "gemini"],
+          "skills": ["uipath-maestro-case", "uipath-agents"],
+          "promptFile": "codex_prompts/PATCH_KYC_POLICY.md",
+          "allowedPaths": ["rules/", "tests/", "agents/validation_agent/", "agents/impact_agent/", "outputs/"]
+        }
+      ],
+      "exitStatus": "PatchGenerated"
+    },
+    {
+      "id": "validate",
+      "name": "Validate",
+      "kind": "primary",
+      "required": true,
+      "slaRef": "validate",
+      "tasks": [
+        {
+          "id": "run-validation",
+          "name": "Validation Agent",
+          "type": "APIWorkflow",
+          "executionMode": "sequential",
+          "workflowFile": "uipath/api-workflows/validate-policy.json",
+          "codedAgentFallback": {
+            "runtime": "Python",
+            "package": "uipath/coded-agents",
+            "entrypoint": "validation_agent",
+            "cliFallback": "python -m agents.validation_agent.main"
+          },
+          "endpoint": "POST /validate"
+        }
+      ],
+      "exitStatus": "ValidationPassed",
+      "reentryRule": {
+        "when": "TaskCompleted",
+        "if": "test_result.status == 'Failed' && retry_count < 2",
+        "action": "reenterStage",
+        "targetStage": "patch"
+      }
+    },
+    {
+      "id": "govern",
+      "name": "Govern Exception",
+      "kind": "primary",
+      "required": true,
+      "slaRef": "govern",
+      "tasks": [
+        {
+          "id": "risk-route",
+          "name": "Risk Router",
+          "type": "AIAgent",
+          "executionMode": "sequential",
+          "agent": "Risk Router",
+          "promptFile": "agent_builder_prompts/risk_router_agent.md",
+          "endpoint": "POST /risk-route"
+        },
+        {
+          "id": "compliance-review",
+          "name": "Compliance Policy Patch Review",
+          "type": "HumanAction",
+          "executionMode": "event-driven",
+          "runOnlyOnce": false,
+          "actionApp": "uipath/action-apps/compliance_review_form.json",
+          "assigneeRole": "Compliance Lead",
+          "entryRule": {
+            "when": "TaskCompleted",
+            "if": "risk_score >= 50",
+            "action": "startTask"
+          }
+        }
+      ],
+      "exitStatus": "HumanReviewRequired"
+    },
+    {
+      "id": "deploy",
+      "name": "Stage / Deploy",
+      "kind": "primary",
+      "required": true,
+      "slaRef": "deploy",
+      "tasks": [
+        {
+          "id": "stage-deployment",
+          "name": "Deployment Workflow",
+          "type": "APIWorkflow",
+          "executionMode": "sequential",
+          "workflowFile": "uipath/api-workflows/deploy-staging.json",
+          "uipCommands": ["uip platform asset update", "uip solution deploy run"],
+          "endpoint": "POST /deploy"
+        }
+      ],
+      "entryRule": {
+        "when": "TaskCompleted",
+        "if": "risk_score < 50 || approval_decision == 'Approved'",
+        "action": "startStage"
+      },
+      "exitStatus": "Staged"
+    },
+    {
+      "id": "audit",
+      "name": "Close with Audit",
+      "kind": "primary",
+      "required": true,
+      "slaRef": "audit",
+      "tasks": [
+        {
+          "id": "generate-audit",
+          "name": "Audit Evidence Agent",
+          "type": "AIAgent",
+          "executionMode": "sequential",
+          "agent": "Audit Evidence Agent",
+          "promptFile": "agent_builder_prompts/audit_evidence_agent.md",
+          "endpoint": "POST /audit-pack"
+        }
+      ],
+      "exitStatus": "Closed"
+    }
+  ],
+  "secondaryStages": [
+    {
+      "id": "validation_rework",
+      "name": "Validation Rework",
+      "kind": "secondary",
+      "interrupting": false,
+      "entryRule": {
+        "when": "TaskCompleted",
+        "if": "test_result.status == 'Failed' && retry_count < 2",
+        "action": "startStage"
+      },
+      "completeRule": {
+        "when": "StageCompleted",
+        "action": "returnToOrigin",
+        "originStage": "patch"
+      },
+      "tasks": [
+        {
+          "id": "notify-patch-failure",
+          "name": "Notify Coding Agent of Test Failure",
+          "type": "ExecuteConnector",
+          "connector": "Slack",
+          "message": "Validation failed — re-enter patch stage with test_report attached."
+        }
+      ]
+    },
+    {
+      "id": "rejected_closure",
+      "name": "Rejected",
+      "kind": "secondary",
+      "interrupting": true,
+      "entryRule": {
+        "when": "TaskCompleted",
+        "if": "approval_decision == 'Rejected'",
+        "action": "startStage"
+      },
+      "completeRule": {
+        "when": "StageCompleted",
+        "action": "exitCase",
+        "outcome": "Rejected"
+      },
+      "tasks": [
+        {
+          "id": "rejection-audit",
+          "name": "Generate Rejection Audit Pack",
+          "type": "AIAgent",
+          "agent": "Audit Evidence Agent",
+          "endpoint": "POST /audit-pack"
+        }
+      ]
+    },
+    {
+      "id": "escalated_review",
+      "name": "Escalated Review",
+      "kind": "secondary",
+      "interrupting": true,
+      "entryRule": {
+        "when": "TaskCompleted",
+        "if": "approval_decision == 'Escalated' || risk_score >= 80",
+        "action": "startStage"
+      },
+      "completeRule": {
+        "when": "StageCompleted",
+        "action": "waitForManualSelection"
+      },
+      "tasks": [
+        {
+          "id": "chief-compliance-review",
+          "name": "Chief Compliance Officer Review",
+          "type": "HumanAction",
+          "actionApp": "uipath/action-apps/compliance_review_form.json",
+          "assigneeRole": "Chief Compliance Officer"
+        }
+      ]
+    }
+  ],
+  "cmmnRules": [
+    {
+      "scope": "case",
+      "name": "case_complete_approved",
+      "when": "StageCompleted",
+      "if": "status == 'Closed' && approval_decision in ['Approved', null]",
+      "action": "completeCase"
+    },
+    {
+      "scope": "case",
+      "name": "case_exit_rejected",
+      "when": "TaskCompleted",
+      "if": "approval_decision == 'Rejected'",
+      "action": "startSecondaryStage",
+      "target": "rejected_closure"
+    },
+    {
+      "scope": "stage",
+      "stage": "validate",
+      "name": "validation_failure_rework",
+      "when": "TaskCompleted",
+      "if": "test_result.status == 'Failed' && retry_count < 2",
+      "action": "startSecondaryStage",
+      "target": "validation_rework"
+    },
+    {
+      "scope": "stage",
+      "stage": "govern",
+      "name": "auto_stage_low_risk",
+      "when": "TaskCompleted",
+      "if": "risk_score < 50",
+      "action": "startStage",
+      "target": "deploy"
+    },
+    {
+      "scope": "stage",
+      "stage": "govern",
+      "name": "human_review_high_risk",
+      "when": "TaskCompleted",
+      "if": "risk_score >= 50",
+      "action": "startTask",
+      "target": "compliance-review"
+    },
+    {
+      "scope": "case",
+      "name": "sla_breach_escalation",
+      "when": "CaseSlaBreached",
+      "if": null,
+      "action": "startSecondaryStage",
+      "target": "escalated_review"
+    },
+    {
+      "scope": "stage",
+      "stage": "obligations",
+      "name": "close_informational",
+      "when": "TaskCompleted",
+      "if": "obligations.count == 0",
+      "action": "completeCase",
+      "outcome": "NoActionRequired"
+    }
+  ],
+  "humanTask": {
+    "name": "Compliance Policy Patch Review",
+    "type": "HumanAction",
+    "actionApp": "uipath/action-apps/compliance_review_form.json",
+    "assigneeRole": "Compliance Lead",
+    "fields": ["policy_summary", "obligations", "impacted_automations", "files_changed", "test_results", "risk_score"],
+    "actions": [
+      {"label": "Approve staging", "decision": "Approved", "nextStage": "deploy"},
+      {"label": "Reject patch", "decision": "Rejected", "nextStage": "rejected_closure"},
+      {"label": "Escalate", "decision": "Escalated", "nextStage": "escalated_review"}
+    ]
+  },
+  "apiBridge": {
+    "baseUrl": "${DELTAOPS_API_URL}",
+    "default": "http://localhost:8000",
+    "healthCheck": "/health"
+  },
+  "orchestrator": {
+    "assets": [
+      "DeltaOps.Environment",
+      "KYC_RULE_VERSION",
+      "KYC_MONTHLY_VOLUME_THRESHOLD_INR",
+      "DeltaOps.RiskThresholds",
+      "DeltaOps.DeploymentMode"
+    ],
+    "queues": [
+      "PolicyChangeQueue",
+      "DeltaOpsValidationQueue",
+      "DeltaOpsDeploymentQueue"
+    ]
+  }
+}
