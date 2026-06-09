@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deltaops-coded-agents"
+version = "2.1.0"
+description = "DeltaOps coded agents for UiPath Orchestrator deployment"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+uipath = ["uipath>=0.0.1"]
+
+[project.scripts]
+deltaops-impact = "deltaops_coded_agents.impact_agent:main"
+deltaops-validate = "deltaops_coded_agents.validation_agent:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

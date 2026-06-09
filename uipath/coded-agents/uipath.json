@@ -1,0 +1,67 @@
+{
+  "name": "DeltaOps.CodedAgents",
+  "description": "DeltaOps impact and validation coded agents — deployable as Orchestrator .nupkg",
+  "version": "2.1.0",
+  "documentation": "https://docs.uipath.com/agents/automation-cloud/latest/user-guide/building-and-deploying-coded-agents",
+  "sdk": {
+    "language": "python",
+    "repository": "https://github.com/UiPath/uipath-python",
+    "minVersion": "0.0.1"
+  },
+  "entryPoints": [
+    {
+      "name": "impact_agent",
+      "displayName": "DeltaOps Impact Mapping Agent",
+      "module": "deltaops_coded_agents.impact_agent",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "raw_text": {"type": "string", "description": "Policy change text"},
+          "domain": {"type": "string", "description": "Optional domain override"}
+        },
+        "required": ["raw_text"]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {"type": "string"},
+          "risk_score": {"type": "number"},
+          "risk_level": {"type": "string"},
+          "impacted_automations": {"type": "array"}
+        }
+      }
+    },
+    {
+      "name": "validation_agent",
+      "displayName": "DeltaOps Validation Agent",
+      "module": "deltaops_coded_agents.validation_agent",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "rules_path": {"type": "string", "default": "rules/kyc_policy.yaml"}
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {"type": "string"},
+          "total": {"type": "number"},
+          "passed": {"type": "number"},
+          "failed": {"type": "number"}
+        }
+      }
+    }
+  ],
+  "environmentVariables": [
+    {"name": "DELTAOPS_ROOT", "description": "Repository root path", "default": "."},
+    {"name": "KYC_RULE_VERSION", "asset": "KYC_RULE_VERSION"},
+    {"name": "DeltaOps.DeploymentMode", "asset": "DeltaOps.DeploymentMode"}
+  ],
+  "deploy": {
+    "commands": [
+      "pip install -e uipath/coded-agents",
+      "uip agent pack uipath/coded-agents",
+      "uip agent publish"
+    ]
+  }
+}
