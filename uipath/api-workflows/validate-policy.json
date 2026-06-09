@@ -1,0 +1,22 @@
+{
+  "name": "DeltaOps.ValidatePolicy",
+  "description": "API Workflow — run regression validation after coding agent patch",
+  "trigger": {"type": "MaestroCaseStage", "stage": "validate"},
+  "steps": [
+    {
+      "id": "run-validation",
+      "type": "HttpRequest",
+      "method": "POST",
+      "url": "{{DELTAOPS_API_URL}}/validate",
+      "body": {"rules_path": "rules/kyc_policy.yaml"},
+      "output": "test_result"
+    },
+    {
+      "id": "branch-on-result",
+      "type": "If",
+      "condition": "{{test_result.status}} == 'Passed'",
+      "then": {"setStatus": "ValidationPassed"},
+      "else": {"setStatus": "ValidationFailed", "gotoStage": "patch"}
+    }
+  ]
+}

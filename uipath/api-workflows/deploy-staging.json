@@ -1,0 +1,41 @@
+{
+  "name": "DeltaOps.DeployStaging",
+  "description": "API Workflow — stage validated policy patch to Orchestrator + notify stakeholders",
+  "trigger": {"type": "MaestroCaseStage", "stage": "deploy"},
+  "steps": [
+    {
+      "id": "update-orchestrator-assets",
+      "type": "UiPathPlatform",
+      "action": "UpdateAssets",
+      "folder": "DeltaOps",
+      "assets": {
+        "KYC_RULE_VERSION": "{{patch.version}}",
+        "KYC_MONTHLY_VOLUME_THRESHOLD_INR": "{{patch.threshold}}",
+        "DeltaOps.DeploymentMode": "staging"
+      }
+    },
+    {
+      "id": "create-jira-ticket",
+      "type": "IntegrationService",
+      "connector": "Jira",
+      "action": "CreateIssue",
+      "summary": "Stage KYC policy patch — {{case.case_id}}"
+    },
+    {
+      "id": "notify-slack",
+      "type": "IntegrationService",
+      "connector": "Slack",
+      "channel": "#compliance-ops",
+      "message": "DeltaOps: {{case.title}} staged successfully"
+    },
+    {
+      "id": "set-staged",
+      "type": "SetCaseField",
+      "fields": {"status": "Staged"}
+    }
+  ],
+  "uipCliEquivalent": [
+    "uip platform asset set KYC_RULE_VERSION --value {{patch.version}}",
+    "uip platform asset set KYC_MONTHLY_VOLUME_THRESHOLD_INR --value {{patch.threshold}}"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "DeltaOps.ImpactMapping",
+  "description": "API Workflow — map policy change to impacted automations via coded agent",
+  "trigger": {"type": "MaestroCaseStage", "stage": "impact"},
+  "steps": [
+    {
+      "id": "call-impact-agent",
+      "type": "HttpRequest",
+      "method": "POST",
+      "url": "{{DELTAOPS_API_URL}}/impact",
+      "headers": {"Content-Type": "application/json"},
+      "body": {
+        "raw_text": "{{case.raw_policy_text}}"
+      },
+      "output": "impacted_automations"
+    },
+    {
+      "id": "update-case",
+      "type": "SetCaseField",
+      "fields": {
+        "impacted_automations": "{{impacted_automations}}",
+        "risk_score": "{{impacted_automations.risk_score}}",
+        "risk_level": "{{impacted_automations.risk_level}}",
+        "status": "ImpactMapped"
+      }
+    }
+  ]
+}
