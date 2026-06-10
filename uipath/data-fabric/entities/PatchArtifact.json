@@ -1,0 +1,14 @@
+{
+  "entityName": "PatchArtifact",
+  "displayName": "Patch Artifact",
+  "description": "Coding agent patch output for a policy change case",
+  "primaryKey": "patch_id",
+  "fields": [
+    {"name": "patch_id", "type": "String", "required": true, "example": "PATCH-001"},
+    {"name": "case_id", "type": "String", "required": true, "example": "DOP-2026-001"},
+    {"name": "files_changed", "type": "JSON", "example": ["rules/kyc_policy.yaml", "tests/test_kyc_policy.py"]},
+    {"name": "coding_agent", "type": "String", "choices": ["Codex", "Cursor", "Claude", "Gemini"], "example": "Codex"},
+    {"name": "summary", "type": "Text"},
+    {"name": "status", "type": "String", "choices": ["Draft", "ReadyForValidation", "Validated", "Rejected"], "example": "ReadyForValidation"}
+  ]
+}

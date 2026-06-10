@@ -1,0 +1,14 @@
+{
+  "entityName": "Obligation",
+  "displayName": "Policy Obligation",
+  "description": "Extracted regulatory or policy obligation from a policy change",
+  "primaryKey": "obligation_id",
+  "fields": [
+    {"name": "obligation_id", "type": "String", "required": true, "example": "OBL-001"},
+    {"name": "case_id", "type": "String", "required": true, "example": "DOP-2026-001"},
+    {"name": "obligation_text", "type": "Text", "required": true, "example": "Enhanced KYC required above INR 1,000,000"},
+    {"name": "rule_type", "type": "String", "choices": ["threshold", "routing", "documentation", "approval", "retention"], "example": "threshold"},
+    {"name": "severity", "type": "String", "choices": ["Low", "Medium", "High", "Critical"], "example": "High"},
+    {"name": "confidence", "type": "Number", "example": 0.91}
+  ]
+}

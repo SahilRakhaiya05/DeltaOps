@@ -1,0 +1,16 @@
+{
+  "entityName": "AffectedAutomation",
+  "displayName": "Affected Automation",
+  "description": "Automation or process impacted by a policy change",
+  "primaryKey": "automation_id",
+  "fields": [
+    {"name": "automation_id", "type": "String", "required": true, "example": "AUTO-001"},
+    {"name": "case_id", "type": "String", "required": true, "example": "DOP-2026-001"},
+    {"name": "name", "type": "String", "required": true, "example": "CustomerOnboardingBot"},
+    {"name": "owner", "type": "String", "example": "OnboardingOps"},
+    {"name": "impact_reason", "type": "Text", "example": "Uses KYC eligibility logic"},
+    {"name": "risk_level", "type": "String", "choices": ["Low", "Medium", "High", "Critical"], "example": "High"},
+    {"name": "process_id", "type": "String"},
+    {"name": "rule_files", "type": "String", "example": "rules/kyc_policy.yaml"}
+  ]
+}

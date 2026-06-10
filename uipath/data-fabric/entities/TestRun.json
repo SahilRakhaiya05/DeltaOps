@@ -1,0 +1,16 @@
+{
+  "entityName": "TestRun",
+  "displayName": "Validation Test Run",
+  "description": "pytest validation result for a policy patch",
+  "primaryKey": "test_run_id",
+  "fields": [
+    {"name": "test_run_id", "type": "String", "required": true, "example": "TEST-001"},
+    {"name": "case_id", "type": "String", "required": true, "example": "DOP-2026-001"},
+    {"name": "status", "type": "String", "choices": ["Passed", "Failed", "Running"], "example": "Passed"},
+    {"name": "total", "type": "Number", "example": 4},
+    {"name": "passed", "type": "Number", "example": 4},
+    {"name": "failed", "type": "Number", "example": 0},
+    {"name": "report_path", "type": "String", "example": "outputs/test_report.json"},
+    {"name": "rules_path", "type": "String", "example": "rules/kyc_policy.yaml"}
+  ]
+}

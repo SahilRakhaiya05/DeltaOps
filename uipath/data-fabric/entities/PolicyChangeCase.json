@@ -1,0 +1,30 @@
+{
+  "entityName": "PolicyChangeCase",
+  "displayName": "Policy Change Case",
+  "description": "Central case entity for DeltaOps — maps to Maestro Case variables and Data Service",
+  "documentation": "https://docs.uipath.com/maestro/automation-cloud/latest/user-guide/introduction-to-maestro-case#case-entity",
+  "primaryKey": "case_id",
+  "fields": [
+    {"name": "case_id", "type": "String", "required": true, "example": "DOP-2026-001"},
+    {"name": "source_type", "type": "String", "required": true, "choices": ["email", "upload", "api", "manual"], "example": "email"},
+    {"name": "domain", "type": "String", "required": true, "choices": ["banking_kyc", "banking_credit", "procurement", "hr", "tax_gst", "insurance_claims", "healthcare_prior_auth", "security_access"], "example": "banking_kyc"},
+    {"name": "title", "type": "String", "required": true, "example": "Enhanced KYC threshold update"},
+    {"name": "raw_text", "type": "Text", "required": true},
+    {"name": "status", "type": "String", "required": true, "example": "ImpactMapped"},
+    {"name": "risk_level", "type": "String", "choices": ["Low", "Medium", "High", "Critical"], "example": "High"},
+    {"name": "risk_score", "type": "Number", "example": 65},
+    {"name": "deadline", "type": "Date", "example": "2026-07-15"},
+    {"name": "owner", "type": "String", "example": "ComplianceOps"},
+    {"name": "approval_decision", "type": "String", "choices": ["Approved", "Rejected", "Escalated"]},
+    {"name": "retry_count", "type": "Number", "default": 0},
+    {"name": "audit_pack_url", "type": "String"},
+    {"name": "created_at", "type": "DateTime"},
+    {"name": "updated_at", "type": "DateTime"}
+  ],
+  "relationships": [
+    {"name": "obligations", "type": "OneToMany", "target": "Obligation", "foreignKey": "case_id"},
+    {"name": "affected_automations", "type": "OneToMany", "target": "AffectedAutomation", "foreignKey": "case_id"},
+    {"name": "patch_artifacts", "type": "OneToMany", "target": "PatchArtifact", "foreignKey": "case_id"},
+    {"name": "test_runs", "type": "OneToMany", "target": "TestRun", "foreignKey": "case_id"}
+  ]
+}
