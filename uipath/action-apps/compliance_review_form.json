@@ -1,0 +1,88 @@
+{
+  "actionAppName": "DeltaOps.ComplianceReview",
+  "displayName": "Compliance Policy Patch Review",
+  "description": "Human-in-the-loop approval form for high-risk policy patches — Action Center + Maestro Case",
+  "documentation": "https://docs.uipath.com/action-center/automation-cloud/latest/user-guide/introduction",
+  "version": "1.0.0",
+  "taskType": "HumanAction",
+  "assigneeRole": "Compliance Lead",
+  "sla": {
+    "dueHours": 48,
+    "atRiskHours": 40,
+    "escalateTo": "Chief Compliance Officer"
+  },
+  "layout": {
+    "sections": [
+      {
+        "id": "summary",
+        "title": "Policy Change Summary",
+        "fields": [
+          {"id": "case_id", "label": "Case ID", "type": "Text", "binding": "case.case_id", "readOnly": true},
+          {"id": "title", "label": "Title", "type": "Text", "binding": "case.title", "readOnly": true},
+          {"id": "domain", "label": "Domain", "type": "Choice", "binding": "case.domain", "readOnly": true},
+          {"id": "policy_summary", "label": "Policy Summary", "type": "LongText", "binding": "case.policy_summary", "readOnly": true},
+          {"id": "deadline", "label": "Compliance Deadline", "type": "Date", "binding": "case.deadline", "readOnly": true}
+        ]
+      },
+      {
+        "id": "impact",
+        "title": "Impact & Risk",
+        "fields": [
+          {"id": "risk_score", "label": "Risk Score", "type": "Number", "binding": "case.risk_score", "readOnly": true},
+          {"id": "risk_level", "label": "Risk Level", "type": "Badge", "binding": "case.risk_level", "readOnly": true},
+          {"id": "impacted_automations", "label": "Impacted Automations", "type": "DataGrid", "binding": "case.impacted_automations", "columns": ["name", "owner", "impact_reason", "risk_level"]},
+          {"id": "obligations", "label": "Extracted Obligations", "type": "DataGrid", "binding": "case.obligations", "columns": ["obligation_text", "rule_type", "severity"]}
+        ]
+      },
+      {
+        "id": "patch",
+        "title": "Patch & Validation",
+        "fields": [
+          {"id": "files_changed", "label": "Files Changed", "type": "List", "binding": "case.files_changed", "readOnly": true},
+          {"id": "patch_summary", "label": "Patch Summary", "type": "LongText", "binding": "case.patch_summary", "readOnly": true},
+          {"id": "test_results", "label": "Test Results", "type": "JSON", "binding": "case.test_result", "readOnly": true},
+          {"id": "audit_preview", "label": "Audit Pack Preview", "type": "Markdown", "binding": "case.audit_preview", "readOnly": true}
+        ]
+      },
+      {
+        "id": "decision",
+        "title": "Reviewer Decision",
+        "fields": [
+          {"id": "reviewer_comments", "label": "Comments", "type": "LongText", "binding": "task.reviewer_comments", "required": false},
+          {"id": "approval_decision", "label": "Decision", "type": "Choice", "binding": "task.approval_decision", "required": true, "options": ["Approved", "Rejected", "Escalated"]}
+        ]
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "approve",
+      "label": "Approve staging",
+      "decision": "Approved",
+      "outcome": "ResumeCase",
+      "nextStage": "deploy",
+      "validation": {"requires": ["approval_decision"]}
+    },
+    {
+      "id": "reject",
+      "label": "Reject patch",
+      "decision": "Rejected",
+      "outcome": "StartSecondaryStage",
+      "nextStage": "rejected_closure",
+      "validation": {"requires": ["approval_decision", "reviewer_comments"]}
+    },
+    {
+      "id": "escalate",
+      "label": "Escalate to CCO",
+      "decision": "Escalated",
+      "outcome": "StartSecondaryStage",
+      "nextStage": "escalated_review",
+      "validation": {"requires": ["approval_decision", "reviewer_comments"]}
+    }
+  ],
+  "resumeBehavior": {
+    "onApproved": "continueFromStage",
+    "onRejected": "exitCase",
+    "onEscalated": "pauseForEscalatedReview"
+  }
+}
