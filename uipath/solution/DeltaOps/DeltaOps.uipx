@@ -1,0 +1,12 @@
+{
+    "DocVersion": "1.0.0",
+    "StudioMinVersion": "2025.10.0",
+    "SolutionId": "445498ea-7297-40ce-f5e2-08ded37980da",
+    "Projects": [
+        {
+            "Type": "CaseManagement",
+            "ProjectRelativePath": "DeltaOpsMaestroCase/project.uiproj",
+            "Id": "32a45561-a6b0-43ff-a0ee-18ba5a1cf675"
+        }
+    ]
+}

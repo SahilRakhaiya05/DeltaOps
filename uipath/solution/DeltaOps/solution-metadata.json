@@ -1,0 +1,67 @@
+{
+  "name": "DeltaOps",
+  "description": "Enterprise policy-change-to-automation remediation with Maestro Case and coding agents",
+  "version": "2.0.0",
+  "track": "UiPath Maestro Case",
+  "hackathon": "UiPath AgentHack 2026",
+  "solutionPath": "uipath/solution/DeltaOps",
+  "uipxManifest": "uipath/solution/DeltaOps/DeltaOps.uipx",
+  "maestroCaseProject": "DeltaOpsMaestroCase",
+  "projects": [
+    {
+      "name": "DeltaOpsMaestroCase",
+      "type": "CaseManagement",
+      "path": "DeltaOpsMaestroCase/project.uiproj"
+    },
+    {
+      "name": "DeltaOps.ApiWorkflows",
+      "type": "ApiWorkflow",
+      "path": "../../api-workflows"
+    },
+    {
+      "name": "DeltaOps.CodedAgents",
+      "type": "PythonAgent",
+      "path": "../../coded-agents",
+      "uipathConfig": "uipath.json"
+    },
+    {
+      "name": "DeltaOps.DataFabric",
+      "type": "DataFabric",
+      "path": "../../data-fabric/entities"
+    },
+    {
+      "name": "DeltaOps.ActionApps",
+      "type": "ActionApp",
+      "path": "../../action-apps"
+    }
+  ],
+  "caseplanReference": "uipath/maestro/caseplan.json",
+  "dependencies": {
+    "orchestratorAssets": [
+      "DeltaOps.Environment",
+      "KYC_RULE_VERSION",
+      "KYC_MONTHLY_VOLUME_THRESHOLD_INR",
+      "DeltaOps.RiskThresholds",
+      "DeltaOps.DeploymentMode"
+    ],
+    "queues": [
+      "PolicyChangeQueue",
+      "DeltaOpsValidationQueue",
+      "DeltaOpsDeploymentQueue"
+    ]
+  },
+  "codingAgents": {
+    "supported": ["cursor", "codex", "claude", "gemini", "copilot"],
+    "skillsSource": "https://github.com/UiPath/skills",
+    "installCommand": "uip skills install --agent cursor --local"
+  },
+  "deployment": {
+    "mode": "staging_first",
+    "apiBridge": "http://localhost:8000",
+    "commands": [
+      "uip solution pack uipath/solution/DeltaOps outputs/solution-pack --name DeltaOps --version 2.0.0",
+      "uip solution publish outputs/solution-pack/DeltaOps_2.0.0.zip",
+      "uip solution deploy run"
+    ]
+  }
+}

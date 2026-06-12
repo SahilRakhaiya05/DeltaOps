@@ -1,0 +1,40 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "DeltaOpsMaestroCase",
+    "kind": "process",
+    "type": "caseManagement",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "32a45561-a6b0-43ff-a0ee-18ba5a1cf675",
+    "isOverridable": true,
+    "dependencies": [
+      {
+        "name": "DeltaOpsMaestroCase",
+        "kind": "package"
+      }
+    ],
+    "runtimeDependencies": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "type": "CaseManagement",
+      "name": "DeltaOpsMaestroCase",
+      "package": {
+        "key": "a9dedc1f-80e1-4f9c-8a42-023d102b4772"
+      },
+      "packageName": "DeltaOps.caseManagement.DeltaOpsMaestroCase",
+      "inputArguments": "{}",
+      "targetFrameworkValue": "Portable",
+      "retentionAction": "Delete",
+      "retentionPeriod": 30,
+      "staleRetentionAction": "Delete",
+      "staleRetentionPeriod": 180
+    },
+    "locks": [],
+    "key": "41227237-3789-441e-8d06-b1b7cdea8b24",
+    "files": []
+  }
+}

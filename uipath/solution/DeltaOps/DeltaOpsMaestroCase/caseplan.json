@@ -1,0 +1,544 @@
+{
+  "id": "case-DeltaOps01",
+  "version": "23.0.0",
+  "name": "DeltaOps",
+  "description": "Universal enterprise change-remediation \u2014 policy, regulation, and SOP updates to tested automation patches",
+  "metadata": {
+    "caseIdentifier": "DOP",
+    "caseIdentifierType": "constant",
+    "caseAppEnabled": false,
+    "publishVersion": 2,
+    "caseUnifiedSchemaEnabled": true,
+    "caseDirectlyPassTaskOutputs": true,
+    "intsvcActivityConfig": "v2",
+    "slaRules": [
+      {
+        "expression": "=js:true",
+        "count": 5,
+        "unit": "d"
+      }
+    ],
+    "caseExitRules": [
+      {
+        "id": "Condition_7ZNVCA",
+        "displayName": "All required stages complete",
+        "marksCaseComplete": true,
+        "rules": [
+          [
+            {
+              "id": "Rule_BRZBhR",
+              "rule": "required-stages-completed"
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "bindings": [],
+  "variables": {
+    "inputs": [],
+    "outputs": [],
+    "inputOutputs": []
+  },
+  "nodes": [
+    {
+      "id": "trigger_1",
+      "type": "case-management:Trigger",
+      "data": {
+        "parentElement": {
+          "id": "root",
+          "type": "case-management:root"
+        },
+        "label": "Trigger 1",
+        "description": "Manual policy change intake"
+      }
+    },
+    {
+      "id": "Stage_intake",
+      "type": "case-management:Stage",
+      "data": {
+        "label": "Intake",
+        "description": "Parse policy change and normalize intake payload",
+        "isRequired": true,
+        "parentElement": {
+          "id": "root",
+          "type": "case-management:root"
+        },
+        "isInvalidDropTarget": false,
+        "isPendingParent": false,
+        "tasks": [],
+        "entryConditions": [
+          {
+            "id": "Condition_FcCPvE",
+            "displayName": "Case entered",
+            "isInterrupting": false,
+            "rules": [
+              [
+                {
+                  "id": "Rule_6CcgWF",
+                  "rule": "case-entered"
+                }
+              ]
+            ]
+          }
+        ],
+        "exitConditions": [
+          {
+            "id": "Condition_gG6XoQ",
+            "displayName": "Stage complete",
+            "type": "exit-only",
+            "marksStageComplete": true,
+            "rules": [
+              [
+                {
+                  "id": "Rule_vKzdx1",
+                  "rule": "required-tasks-completed"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "Stage_oblig",
+      "type": "case-management:Stage",
+      "data": {
+        "label": "Understand Change",
+        "description": "Extract obligations from policy text",
+        "isRequired": true,
+        "parentElement": {
+          "id": "root",
+          "type": "case-management:root"
+        },
+        "isInvalidDropTarget": false,
+        "isPendingParent": false,
+        "tasks": [],
+        "entryConditions": [
+          {
+            "id": "Condition_xBkDcM",
+            "displayName": "After Stage_intake",
+            "isInterrupting": false,
+            "rules": [
+              [
+                {
+                  "id": "Rule_Ja97ju",
+                  "rule": "selected-stage-completed",
+                  "selectedStageId": "Stage_intake"
+                }
+              ]
+            ]
+          }
+        ],
+        "exitConditions": [
+          {
+            "id": "Condition_yJHA9m",
+            "displayName": "Stage complete",
+            "type": "exit-only",
+            "marksStageComplete": true,
+            "rules": [
+              [
+                {
+                  "id": "Rule_mr4lRL",
+                  "rule": "required-tasks-completed"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "Stage_impact",
+      "type": "case-management:Stage",
+      "data": {
+        "label": "Map Impact",
+        "description": "Map obligations to impacted automations",
+        "isRequired": true,
+        "parentElement": {
+          "id": "root",
+          "type": "case-management:root"
+        },
+        "isInvalidDropTarget": false,
+        "isPendingParent": false,
+        "tasks": [],
+        "entryConditions": [
+          {
+            "id": "Condition_LmJvWB",
+            "displayName": "After Stage_oblig",
+            "isInterrupting": false,
+            "rules": [
+              [
+                {
+                  "id": "Rule_FFHlfj",
+                  "rule": "selected-stage-completed",
+                  "selectedStageId": "Stage_oblig"
+                }
+              ]
+            ]
+          }
+        ],
+        "exitConditions": [
+          {
+            "id": "Condition_k7G1pF",
+            "displayName": "Stage complete",
+            "type": "exit-only",
+            "marksStageComplete": true,
+            "rules": [
+              [
+                {
+                  "id": "Rule_V4sAUq",
+                  "rule": "required-tasks-completed"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "Stage_remed",
+      "type": "case-management:Stage",
+      "data": {
+        "label": "Plan Remediation",
+        "description": "Plan coding-agent remediation steps",
+        "isRequired": true,
+        "parentElement": {
+          "id": "root",
+          "type": "case-management:root"
+        },
+        "isInvalidDropTarget": false,
+        "isPendingParent": false,
+        "tasks": [],
+        "entryConditions": [
+          {
+            "id": "Condition_FiBUKR",
+            "displayName": "After Stage_impact",
+            "isInterrupting": false,
+            "rules": [
+              [
+                {
+                  "id": "Rule_ApCpOR",
+                  "rule": "selected-stage-completed",
+                  "selectedStageId": "Stage_impact"
+                }
+              ]
+            ]
+          }
+        ],
+        "exitConditions": [
+          {
+            "id": "Condition_b0Iffq",
+            "displayName": "Stage complete",
+            "type": "exit-only",
+            "marksStageComplete": true,
+            "rules": [
+              [
+                {
+                  "id": "Rule_2U75wv",
+                  "rule": "required-tasks-completed"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "Stage_patch",
+      "type": "case-management:Stage",
+      "data": {
+        "label": "Patch with Coding Agent",
+        "description": "Apply policy patch via coding agents",
+        "isRequired": true,
+        "parentElement": {
+          "id": "root",
+          "type": "case-management:root"
+        },
+        "isInvalidDropTarget": false,
+        "isPendingParent": false,
+        "tasks": [],
+        "entryConditions": [
+          {
+            "id": "Condition_BTZE1i",
+            "displayName": "After Stage_remed",
+            "isInterrupting": false,
+            "rules": [
+              [
+                {
+                  "id": "Rule_KrW9Zu",
+                  "rule": "selected-stage-completed",
+                  "selectedStageId": "Stage_remed"
+                }
+              ]
+            ]
+          }
+        ],
+        "exitConditions": [
+          {
+            "id": "Condition_9DcVrX",
+            "displayName": "Stage complete",
+            "type": "exit-only",
+            "marksStageComplete": true,
+            "rules": [
+              [
+                {
+                  "id": "Rule_FshUHN",
+                  "rule": "required-tasks-completed"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "Stage_valid",
+      "type": "case-management:Stage",
+      "data": {
+        "label": "Validate",
+        "description": "Run validation agent and pytest suite",
+        "isRequired": true,
+        "parentElement": {
+          "id": "root",
+          "type": "case-management:root"
+        },
+        "isInvalidDropTarget": false,
+        "isPendingParent": false,
+        "tasks": [],
+        "entryConditions": [
+          {
+            "id": "Condition_cmuyQw",
+            "displayName": "After Stage_patch",
+            "isInterrupting": false,
+            "rules": [
+              [
+                {
+                  "id": "Rule_E39sR5",
+                  "rule": "selected-stage-completed",
+                  "selectedStageId": "Stage_patch"
+                }
+              ]
+            ]
+          }
+        ],
+        "exitConditions": [
+          {
+            "id": "Condition_F5ekoK",
+            "displayName": "Stage complete",
+            "type": "exit-only",
+            "marksStageComplete": true,
+            "rules": [
+              [
+                {
+                  "id": "Rule_8orKK3",
+                  "rule": "required-tasks-completed"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "Stage_govern",
+      "type": "case-management:Stage",
+      "data": {
+        "label": "Govern Exception",
+        "description": "Risk routing and compliance human review",
+        "isRequired": true,
+        "parentElement": {
+          "id": "root",
+          "type": "case-management:root"
+        },
+        "isInvalidDropTarget": false,
+        "isPendingParent": false,
+        "tasks": [],
+        "entryConditions": [
+          {
+            "id": "Condition_g9PnAF",
+            "displayName": "After Stage_valid",
+            "isInterrupting": false,
+            "rules": [
+              [
+                {
+                  "id": "Rule_THEYbq",
+                  "rule": "selected-stage-completed",
+                  "selectedStageId": "Stage_valid"
+                }
+              ]
+            ]
+          }
+        ],
+        "exitConditions": [
+          {
+            "id": "Condition_1VCeNO",
+            "displayName": "Stage complete",
+            "type": "exit-only",
+            "marksStageComplete": true,
+            "rules": [
+              [
+                {
+                  "id": "Rule_R2UiJc",
+                  "rule": "required-tasks-completed"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "Stage_deploy",
+      "type": "case-management:Stage",
+      "data": {
+        "label": "Stage / Deploy",
+        "description": "Stage patch to Orchestrator",
+        "isRequired": true,
+        "parentElement": {
+          "id": "root",
+          "type": "case-management:root"
+        },
+        "isInvalidDropTarget": false,
+        "isPendingParent": false,
+        "tasks": [],
+        "entryConditions": [
+          {
+            "id": "Condition_zkwBxy",
+            "displayName": "After Stage_govern",
+            "isInterrupting": false,
+            "rules": [
+              [
+                {
+                  "id": "Rule_yB5BFd",
+                  "rule": "selected-stage-completed",
+                  "selectedStageId": "Stage_govern"
+                }
+              ]
+            ]
+          }
+        ],
+        "exitConditions": [
+          {
+            "id": "Condition_pRCZny",
+            "displayName": "Stage complete",
+            "type": "exit-only",
+            "marksStageComplete": true,
+            "rules": [
+              [
+                {
+                  "id": "Rule_Tz1rPB",
+                  "rule": "required-tasks-completed"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "Stage_audit",
+      "type": "case-management:Stage",
+      "data": {
+        "label": "Close with Audit",
+        "description": "Generate audit evidence pack and close case",
+        "isRequired": true,
+        "parentElement": {
+          "id": "root",
+          "type": "case-management:root"
+        },
+        "isInvalidDropTarget": false,
+        "isPendingParent": false,
+        "tasks": [],
+        "entryConditions": [
+          {
+            "id": "Condition_uTyEDl",
+            "displayName": "After Stage_deploy",
+            "isInterrupting": false,
+            "rules": [
+              [
+                {
+                  "id": "Rule_WWH4b0",
+                  "rule": "selected-stage-completed",
+                  "selectedStageId": "Stage_deploy"
+                }
+              ]
+            ]
+          }
+        ],
+        "exitConditions": [
+          {
+            "id": "Condition_860tAz",
+            "displayName": "Stage complete",
+            "type": "exit-only",
+            "marksStageComplete": true,
+            "rules": [
+              [
+                {
+                  "id": "Rule_625oYd",
+                  "rule": "required-tasks-completed"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "Stage_valrwk",
+      "type": "case-management:ExceptionStage",
+      "data": {
+        "label": "Validation Rework",
+        "description": "Non-interrupting rework loop after validation failure",
+        "isRequired": false,
+        "parentElement": {
+          "id": "root",
+          "type": "case-management:root"
+        },
+        "isInvalidDropTarget": false,
+        "isPendingParent": false,
+        "tasks": [],
+        "entryConditions": [],
+        "exitConditions": []
+      }
+    },
+    {
+      "id": "Stage_reject",
+      "type": "case-management:ExceptionStage",
+      "data": {
+        "label": "Rejected",
+        "description": "Interrupting closure path when patch is rejected",
+        "isRequired": false,
+        "parentElement": {
+          "id": "root",
+          "type": "case-management:root"
+        },
+        "isInvalidDropTarget": false,
+        "isPendingParent": false,
+        "tasks": [],
+        "entryConditions": [],
+        "exitConditions": []
+      }
+    },
+    {
+      "id": "Stage_escal",
+      "type": "case-management:ExceptionStage",
+      "data": {
+        "label": "Escalated Review",
+        "description": "Interrupting escalation for SLA breach or high risk",
+        "isRequired": false,
+        "parentElement": {
+          "id": "root",
+          "type": "case-management:root"
+        },
+        "isInvalidDropTarget": false,
+        "isPendingParent": false,
+        "tasks": [],
+        "entryConditions": [],
+        "exitConditions": []
+      }
+    }
+  ],
+  "edges": [],
+  "layout": {}
+}

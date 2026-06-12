@@ -1,0 +1,23 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "DeltaOpsMaestroCase",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "32a45561-a6b0-43ff-a0ee-18ba5a1cf675",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "name": "DeltaOpsMaestroCase"
+    },
+    "locks": [],
+    "key": "a9dedc1f-80e1-4f9c-8a42-023d102b4772",
+    "files": []
+  }
+}
