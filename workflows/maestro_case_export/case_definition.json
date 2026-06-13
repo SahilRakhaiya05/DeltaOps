@@ -1,0 +1,58 @@
+{
+  "casePlanName": "DeltaOps",
+  "track": "UiPath Maestro Case",
+  "version": "2.0.0",
+  "description": "Enterprise policy-change-to-automation remediation",
+  "fields": [
+    {"name": "case_id", "type": "Text", "required": true},
+    {"name": "title", "type": "Text", "required": true},
+    {"name": "domain", "type": "Choice", "options": ["banking_kyc", "banking_credit", "procurement", "hr"], "required": true},
+    {"name": "source_type", "type": "Choice", "options": ["email", "upload", "api", "manual"], "required": true},
+    {"name": "raw_policy_text", "type": "LongText", "required": true},
+    {"name": "deadline", "type": "Date", "required": false},
+    {"name": "status", "type": "Choice", "required": true},
+    {"name": "risk_score", "type": "Number", "required": false},
+    {"name": "risk_level", "type": "Choice", "options": ["Low", "Medium", "High", "Critical"]},
+    {"name": "impacted_automations", "type": "JSON", "required": false},
+    {"name": "patch_summary", "type": "LongText", "required": false},
+    {"name": "test_result", "type": "JSON", "required": false},
+    {"name": "approval_decision", "type": "Choice", "options": ["Approved", "Rejected", "Escalated"]},
+    {"name": "audit_pack_url", "type": "Text", "required": false}
+  ],
+  "stages": [
+    {"id": 1, "name": "Intake", "agent": "Change Intake Agent", "type": "AgentBuilder"},
+    {"id": 2, "name": "Understand Change", "agent": "Obligation Extraction Agent", "type": "AgentBuilder"},
+    {"id": 3, "name": "Map Impact", "agent": "Impact Mapping Agent", "type": "CodedAgent", "endpoint": "POST /impact"},
+    {"id": 4, "name": "Plan Remediation", "agent": "Remediation Planner", "type": "AgentBuilder"},
+    {"id": 5, "name": "Patch with Coding Agent", "agent": "Codex", "type": "External", "prompt": "codex_prompts/PATCH_KYC_POLICY.md"},
+    {"id": 6, "name": "Validate", "agent": "Validation Agent", "type": "CodedAgent", "endpoint": "POST /validate"},
+    {"id": 7, "name": "Govern Exception", "agent": "Risk Router", "type": "AgentBuilder", "humanTask": true},
+    {"id": 8, "name": "Stage / Deploy", "agent": "Deployment Workflow", "type": "APIWorkflow", "endpoint": "POST /deploy"},
+    {"id": 9, "name": "Close with Audit", "agent": "Audit Evidence Agent", "type": "AgentBuilder", "endpoint": "POST /audit-pack"}
+  ],
+  "transitions": [
+    {"from": "New", "to": "IntakeParsed"},
+    {"from": "IntakeParsed", "to": "ObligationsExtracted", "condition": "obligations > 0"},
+    {"from": "ObligationsExtracted", "to": "ImpactMapped", "condition": "impacted > 0"},
+    {"from": "ImpactMapped", "to": "RemediationPlanned"},
+    {"from": "RemediationPlanned", "to": "PatchGenerated"},
+    {"from": "PatchGenerated", "to": "ValidationRunning"},
+    {"from": "ValidationRunning", "to": "ValidationPassed", "condition": "tests pass"},
+    {"from": "ValidationRunning", "to": "ValidationFailed", "condition": "tests fail"},
+    {"from": "ValidationPassed", "to": "HumanReviewRequired", "condition": "risk >= 50"},
+    {"from": "ValidationPassed", "to": "Staged", "condition": "risk < 50"},
+    {"from": "HumanReviewRequired", "to": "Approved", "condition": "approved"},
+    {"from": "Approved", "to": "Staged"},
+    {"from": "Staged", "to": "AuditGenerated"},
+    {"from": "AuditGenerated", "to": "Closed"}
+  ],
+  "humanTask": {
+    "title": "Compliance Review — Policy Patch Approval",
+    "actions": ["Approve staging", "Reject patch", "Escalate"],
+    "fields": ["policy_summary", "obligations", "impacted_automations", "test_results", "risk_score"]
+  },
+  "apiBridge": {
+    "baseUrl": "http://localhost:8000",
+    "healthCheck": "/health"
+  }
+}
