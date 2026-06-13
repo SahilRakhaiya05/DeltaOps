@@ -1,0 +1,6 @@
+{
+  "name": "DeltaOps.Environment",
+  "type": "Text",
+  "value": "Staging",
+  "description": "Active DeltaOps deployment environment"
+}

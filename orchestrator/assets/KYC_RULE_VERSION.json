@@ -1,0 +1,6 @@
+{
+  "name": "KYC_RULE_VERSION",
+  "type": "Text",
+  "value": "1.0.0",
+  "description": "Active KYC policy rule pack version"
+}

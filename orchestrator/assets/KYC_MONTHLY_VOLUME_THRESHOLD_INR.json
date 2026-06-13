@@ -1,0 +1,6 @@
+{
+  "name": "KYC_MONTHLY_VOLUME_THRESHOLD_INR",
+  "type": "Integer",
+  "value": 1000000,
+  "description": "Enhanced KYC monthly volume threshold in INR"
+}
