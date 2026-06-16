@@ -1,0 +1,111 @@
+{
+  "version": "2.1.0",
+  "project": "DeltaOps",
+  "master": "codex_prompts/CODEX_MASTER.md",
+  "start": "codex_prompts/START_HERE.md",
+  "prompts": [
+    {
+      "id": "banking_kyc",
+      "name": "Patch Banking KYC",
+      "file": "codex_prompts/domains/banking_kyc.md",
+      "domain": "banking_kyc",
+      "rules_file": "rules/kyc_policy.yaml",
+      "demo_policy": "sample_data/policy_change_examples/kyc_policy_update.txt",
+      "icon": "\ud83c\udfe6"
+    },
+    {
+      "id": "banking_credit",
+      "name": "Patch Banking Credit",
+      "file": "codex_prompts/domains/banking_credit.md",
+      "domain": "banking_credit",
+      "rules_file": "rules/credit_policy.yaml",
+      "demo_policy": "sample_data/policy_change_examples/credit_policy_update.txt",
+      "icon": "\ud83d\udcb3"
+    },
+    {
+      "id": "procurement",
+      "name": "Patch Procurement",
+      "file": "codex_prompts/domains/procurement.md",
+      "domain": "procurement",
+      "rules_file": "rules/procurement_policy.yaml",
+      "demo_policy": "sample_data/policy_change_examples/procurement_threshold_update.txt",
+      "icon": "\ud83d\udce6"
+    },
+    {
+      "id": "hr",
+      "name": "Patch HR Onboarding",
+      "file": "codex_prompts/domains/hr.md",
+      "domain": "hr",
+      "rules_file": "rules/hr_policy.yaml",
+      "demo_policy": "sample_data/policy_change_examples/hr_onboarding_policy_update.txt",
+      "icon": "\ud83d\udc65"
+    },
+    {
+      "id": "tax_gst",
+      "name": "Patch Tax / GST",
+      "file": "codex_prompts/domains/tax_gst.md",
+      "domain": "tax_gst",
+      "rules_file": "rules/tax_policy.yaml",
+      "demo_policy": "sample_data/policy_change_examples/tax_gst_policy_update.txt",
+      "icon": "\ud83e\uddfe"
+    },
+    {
+      "id": "insurance_claims",
+      "name": "Patch Insurance Claims",
+      "file": "codex_prompts/domains/insurance_claims.md",
+      "domain": "insurance_claims",
+      "rules_file": "rules/insurance_policy.yaml",
+      "demo_policy": "sample_data/policy_change_examples/insurance_claim_policy_update.txt",
+      "icon": "\ud83d\udee1\ufe0f"
+    },
+    {
+      "id": "healthcare_prior_auth",
+      "name": "Patch Healthcare Prior Auth",
+      "file": "codex_prompts/domains/healthcare_prior_auth.md",
+      "domain": "healthcare_prior_auth",
+      "rules_file": "rules/healthcare_policy.yaml",
+      "demo_policy": "sample_data/policy_change_examples/healthcare_prior_auth_update.txt",
+      "icon": "\ud83c\udfe5"
+    },
+    {
+      "id": "security_access",
+      "name": "Patch Security Access Control",
+      "file": "codex_prompts/domains/security_access.md",
+      "domain": "security_access",
+      "rules_file": "rules/security_policy.yaml",
+      "demo_policy": "sample_data/policy_change_examples/security_access_policy_update.txt",
+      "icon": "\ud83d\udd10"
+    },
+    {
+      "id": "patch_kyc",
+      "name": "Patch KYC (primary demo)",
+      "file": "codex_prompts/PATCH_KYC_POLICY.md",
+      "domain": "banking_kyc"
+    },
+    {
+      "id": "build_maestro",
+      "name": "Build Maestro Case",
+      "file": "codex_prompts/BUILD_MAESTRO_CASE.md"
+    },
+    {
+      "id": "deploy_solution",
+      "name": "Deploy Solution",
+      "file": "codex_prompts/DEPLOY_SOLUTION.md"
+    },
+    {
+      "id": "verify_submission",
+      "name": "Verify Submission",
+      "file": "codex_prompts/VERIFY_SUBMISSION.md"
+    },
+    {
+      "id": "run_full_demo",
+      "name": "Run Full Demo",
+      "file": "codex_prompts/RUN_FULL_DEMO.md"
+    },
+    {
+      "id": "evidence_capture",
+      "name": "Capture Evidence",
+      "file": "codex_prompts/EVIDENCE_CAPTURE.md"
+    }
+  ]
+}
