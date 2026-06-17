@@ -1,0 +1,10 @@
+services:
+  deltaops:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./outputs:/app/outputs
+    environment:
+      - DELTAOPS_ENV=demo
