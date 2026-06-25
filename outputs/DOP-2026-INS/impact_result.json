@@ -1,0 +1,23 @@
+{
+  "case_domain": "insurance_claims",
+  "policy_keywords_matched": [
+    "insurance",
+    "claim",
+    "settlement"
+  ],
+  "impacted_automations": [
+    {
+      "automation_id": "AUTO-007",
+      "name": "ClaimsSettlementBot",
+      "owner": "ClaimsOps",
+      "impact_reason": "Process domain insurance_claims matches policy domain insurance_claims.",
+      "risk_level": "High",
+      "recommended_patch_files": [
+        "rules/insurance_policy.yaml",
+        "tests/test_insurance_policy.py"
+      ]
+    }
+  ],
+  "risk_score": 55,
+  "risk_level": "High"
+}

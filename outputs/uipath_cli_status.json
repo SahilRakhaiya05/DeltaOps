@@ -1,0 +1,52 @@
+{
+  "checked_at": "2026-06-29T03:52:39.704017+00:00",
+  "uip_path": "C:\\Users\\Admin\\AppData\\Roaming\\npm\\uip.cmd",
+  "uip_version": {
+    "available": true,
+    "stdout": "1.195.1",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "login_status": {
+    "available": true,
+    "stdout": "{\n  \"Result\": \"Success\",\n  \"Code\": \"LoginStatus\",\n  \"Data\": {\n    \"Status\": \"Logged in\",\n    \"BaseUrl\": \"https://cloud.uipath.com\",\n    \"Organization\": \"uipatmqossbo\",\n    \"OrganizationId\": \"751c1d35-c0e2-47ff-a658-d287d83e7073\",\n    \"Tenant\": \"DefaultTenant\",\n    \"TenantId\": \"f64d7e09-1252-4659-b1c5-ac7873829006\",\n    \"ExpirationDate\": \"2026-06-29T04:50:32.000Z\"\n  }\n}",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "login": {
+    "logged_in": true,
+    "status": "Logged in",
+    "organization": "uipatmqossbo",
+    "tenant": "DefaultTenant",
+    "base_url": "https://cloud.uipath.com",
+    "expiration": "2026-06-29T04:50:32.000Z"
+  },
+  "tools_list": {
+    "available": true,
+    "stdout": "{\n  \"Result\": \"Success\",\n  \"Code\": \"ToolList\",\n  \"Data\": [\n    {\n      \"Name\": \"solution-tool\",\n      \"Version\": \"1.195.0\",\n      \"Description\": \"Create, pack, publish, and deploy UiPath Automation Solutions.\",\n      \"CommandPrefix\": \"solution\"\n    },\n    {\n      \"Name\": \"api-workflow-tool\",\n      \"Version\": \"1.195.0\",\n      \"Description\": \"Run UiPath API Workflows locally.\",\n      \"CommandPrefix\": \"api-workflow\"\n    },\n    {\n      \"Name\": \"maestro-tool\",\n      \"Version\": \"1.195.0\",\n      \"Description\": \"Create, debug, and run Maestro projects and jobs.\",\n      \"CommandPrefix\": \"maestro\"\n    }\n  ]\n}",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "skills_installed": {
+    "cursor": true,
+    "codex": false,
+    "copilot": false,
+    "gemini": false
+  },
+  "project_files": {
+    "AGENTS.md": true,
+    "caseplan.json": true,
+    "studio_caseplan.json": true,
+    "solution_uipx": true,
+    "maestro_case_project": true,
+    "solution_zip": true,
+    "codex_master": true,
+    "codex_manifest": true,
+    "cursor_skills": true
+  },
+  "references": {
+    "cli_docs": "https://docs.uipath.com/uipath-cli/standalone/latest/user-guide/about-uipath-cli",
+    "cli_npm": "https://www.npmjs.com/package/@uipath/cli",
+    "skills_repo": "https://github.com/UiPath/skills"
+  }
+}

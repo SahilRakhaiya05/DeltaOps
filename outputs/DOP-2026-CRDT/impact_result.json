@@ -1,0 +1,22 @@
+{
+  "case_domain": "banking_credit",
+  "policy_keywords_matched": [
+    "loan",
+    "credit"
+  ],
+  "impacted_automations": [
+    {
+      "automation_id": "AUTO-003",
+      "name": "LoanDecisionBot",
+      "owner": "CreditOps",
+      "impact_reason": "Process domain banking_credit matches policy domain banking_credit.",
+      "risk_level": "High",
+      "recommended_patch_files": [
+        "rules/credit_policy.yaml",
+        "tests/test_credit_policy.py"
+      ]
+    }
+  ],
+  "risk_score": 55,
+  "risk_level": "High"
+}

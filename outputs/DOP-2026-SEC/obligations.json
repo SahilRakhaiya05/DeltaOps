@@ -1,0 +1,20 @@
+{
+  "domain": "security_access",
+  "obligations": [
+    {
+      "id": "OBL-SEC-001",
+      "text": "Privileged roles require MFA.",
+      "rule_type": "access",
+      "severity": "Critical",
+      "confidence": 0.95
+    },
+    {
+      "id": "OBL-SEC-002",
+      "text": "Off-hours access requires manager approval.",
+      "rule_type": "access",
+      "severity": "High",
+      "confidence": 0.9
+    }
+  ],
+  "status": "ObligationsExtracted"
+}

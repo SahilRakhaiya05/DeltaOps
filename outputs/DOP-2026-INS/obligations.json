@@ -1,0 +1,13 @@
+{
+  "domain": "insurance_claims",
+  "obligations": [
+    {
+      "id": "OBL-IN-001",
+      "text": "Claims above INR 100,000 require manual settlement.",
+      "rule_type": "threshold",
+      "severity": "Medium",
+      "confidence": 0.9
+    }
+  ],
+  "status": "ObligationsExtracted"
+}

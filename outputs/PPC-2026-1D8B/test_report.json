@@ -1,0 +1,77 @@
+{
+  "status": "Passed",
+  "total": 4,
+  "passed": 4,
+  "failed": 0,
+  "report_path": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-1D8B\\test_report.json",
+  "scenarios": [
+    {
+      "name": "high_volume_customer",
+      "passed": true,
+      "expected": {
+        "enhanced_kyc_required": true,
+        "exception_required": false,
+        "standard_onboarding": false
+      },
+      "actual": {
+        "standard_onboarding": false,
+        "enhanced_kyc_required": true,
+        "exception_required": false,
+        "reasons": [
+          "monthly_volume_above_threshold"
+        ]
+      }
+    },
+    {
+      "name": "high_country_risk_customer",
+      "passed": true,
+      "expected": {
+        "enhanced_kyc_required": true,
+        "exception_required": false,
+        "standard_onboarding": false
+      },
+      "actual": {
+        "standard_onboarding": false,
+        "enhanced_kyc_required": true,
+        "exception_required": false,
+        "reasons": [
+          "high_risk_country_exposure"
+        ]
+      }
+    },
+    {
+      "name": "missing_documents_customer",
+      "passed": true,
+      "expected": {
+        "enhanced_kyc_required": false,
+        "exception_required": true,
+        "standard_onboarding": false
+      },
+      "actual": {
+        "standard_onboarding": false,
+        "enhanced_kyc_required": false,
+        "exception_required": true,
+        "reasons": [
+          "missing_required_documents"
+        ]
+      }
+    },
+    {
+      "name": "low_risk_customer",
+      "passed": true,
+      "expected": {
+        "enhanced_kyc_required": false,
+        "exception_required": false,
+        "standard_onboarding": true
+      },
+      "actual": {
+        "standard_onboarding": true,
+        "enhanced_kyc_required": false,
+        "exception_required": false,
+        "reasons": [
+          "low_risk_eligible"
+        ]
+      }
+    }
+  ]
+}

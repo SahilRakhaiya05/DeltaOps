@@ -1,0 +1,16 @@
+{
+  "remediation_type": "rule_config_patch",
+  "files_to_patch": [
+    "rules/credit_policy.yaml",
+    "tests/test_credit_policy.py"
+  ],
+  "validation_plan": [
+    "high volume customer routes to enhanced KYC",
+    "high country risk customer routes to enhanced KYC",
+    "low risk customer continues normal onboarding",
+    "missing documents creates exception"
+  ],
+  "deployment_path": "staging_first",
+  "human_review_required": true,
+  "status": "RemediationPlanned"
+}

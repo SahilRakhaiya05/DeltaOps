@@ -1,0 +1,51 @@
+{
+  "status": "Passed",
+  "total": 3,
+  "passed": 3,
+  "failed": 0,
+  "report_path": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-INS\\test_report.json",
+  "scenarios": [
+    {
+      "name": "auto_settle",
+      "passed": true,
+      "expected": {
+        "check": "domain_rule"
+      },
+      "actual": {
+        "action": "auto_settle",
+        "auto_settled": true,
+        "reasons": [
+          "within_auto_limit"
+        ]
+      }
+    },
+    {
+      "name": "manual",
+      "passed": true,
+      "expected": {
+        "check": "domain_rule"
+      },
+      "actual": {
+        "action": "manual_settlement",
+        "manual_review": true,
+        "reasons": [
+          "above_auto_settlement_limit"
+        ]
+      }
+    },
+    {
+      "name": "fraud",
+      "passed": true,
+      "expected": {
+        "check": "domain_rule"
+      },
+      "actual": {
+        "action": "fraud_investigation",
+        "investigation_required": true,
+        "reasons": [
+          "high_fraud_score"
+        ]
+      }
+    }
+  ]
+}

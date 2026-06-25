@@ -1,0 +1,51 @@
+{
+  "status": "Passed",
+  "total": 3,
+  "passed": 3,
+  "failed": 0,
+  "report_path": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-SEC\\test_report.json",
+  "scenarios": [
+    {
+      "name": "grant",
+      "passed": true,
+      "expected": {
+        "check": "domain_rule"
+      },
+      "actual": {
+        "action": "grant_access",
+        "granted": true,
+        "reasons": [
+          "policy_compliant"
+        ]
+      }
+    },
+    {
+      "name": "deny_no_mfa",
+      "passed": true,
+      "expected": {
+        "check": "domain_rule"
+      },
+      "actual": {
+        "action": "deny_access",
+        "denied": true,
+        "reasons": [
+          "privileged_role_requires_mfa"
+        ]
+      }
+    },
+    {
+      "name": "off_hours",
+      "passed": true,
+      "expected": {
+        "check": "domain_rule"
+      },
+      "actual": {
+        "action": "escalate_access",
+        "escalation_required": true,
+        "reasons": [
+          "off_hours_access"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "obligations": [
+    {
+      "id": "OBL-001",
+      "text": "Monthly transaction volume above INR 1,000,000 requires enhanced KYC.",
+      "rule_type": "threshold",
+      "threshold_value": 1000000,
+      "threshold_currency": "INR",
+      "action_required": "route_to_enhanced_kyc",
+      "severity": "High",
+      "confidence": 0.93
+    },
+    {
+      "id": "OBL-002",
+      "text": "High-risk country exposure requires enhanced KYC before onboarding.",
+      "rule_type": "routing",
+      "action_required": "route_to_enhanced_kyc",
+      "severity": "High",
+      "confidence": 0.91
+    },
+    {
+      "id": "OBL-003",
+      "text": "Missing required documents must create an exception for manual review.",
+      "rule_type": "documentation",
+      "action_required": "create_exception",
+      "severity": "Medium",
+      "confidence": 0.89
+    },
+    {
+      "id": "OBL-004",
+      "text": "Low-risk customers with complete documentation continue standard onboarding.",
+      "rule_type": "routing",
+      "action_required": "standard_onboarding",
+      "severity": "Low",
+      "confidence": 0.88
+    }
+  ],
+  "status": "ObligationsExtracted"
+}

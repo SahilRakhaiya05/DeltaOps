@@ -1,0 +1,32 @@
+{
+  "status": "Staged",
+  "deployment_mode": "mock",
+  "staged_at": "2026-06-28T11:16:37.647050+00:00",
+  "environment": "DeltaOps.Staging",
+  "orchestrator_assets": {
+    "KYC_RULE_VERSION": "1.0.0",
+    "KYC_MONTHLY_VOLUME_THRESHOLD_INR": 1000000,
+    "DeltaOps.DeploymentMode": "mock"
+  },
+  "tickets": {
+    "jira": {
+      "key": "CHG-4821",
+      "summary": "Stage KYC policy v1.0.0 \u2014 threshold INR 1,000,000",
+      "status": "Ready for staging"
+    },
+    "servicenow": {
+      "number": "CHG004821",
+      "state": "Scheduled"
+    }
+  },
+  "notifications": [
+    {
+      "channel": "slack",
+      "message": "KYC policy v1.0.0 staged. Threshold: INR 1,000,000."
+    },
+    {
+      "channel": "teams",
+      "message": "DeltaOps: KYC remediation staged for OnboardingOps review."
+    }
+  ]
+}

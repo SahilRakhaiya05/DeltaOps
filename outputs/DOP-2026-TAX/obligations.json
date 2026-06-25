@@ -1,0 +1,20 @@
+{
+  "domain": "tax_gst",
+  "obligations": [
+    {
+      "id": "OBL-TX-001",
+      "text": "Revenue above INR 2,000,000 mandates GST registration.",
+      "rule_type": "threshold",
+      "severity": "High",
+      "confidence": 0.94
+    },
+    {
+      "id": "OBL-TX-002",
+      "text": "Interstate B2B supplies require IGST.",
+      "rule_type": "routing",
+      "severity": "Medium",
+      "confidence": 0.87
+    }
+  ],
+  "status": "ObligationsExtracted"
+}

@@ -1,0 +1,8 @@
+{
+  "studio_caseplan": "uipath\\solution\\DeltaOps\\DeltaOpsMaestroCase\\caseplan.json",
+  "reference_caseplan": "uipath\\maestro\\caseplan.json",
+  "primary_stages": 9,
+  "secondary_stages": 3,
+  "skeleton_valid": true,
+  "validation_message": "Valid"
+}

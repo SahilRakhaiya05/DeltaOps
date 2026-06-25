@@ -1,0 +1,12 @@
+{
+  "title": "Policy change update",
+  "domain": "healthcare_prior_auth",
+  "deadline": "2026-10-01",
+  "case_priority": "Medium",
+  "owner": "ClinicalOps",
+  "source_type": "email",
+  "received_at": "2026-06-29T04:26:50.046488+00:00",
+  "summary": "New policy change requires automation remediation for impacted bots and rules. Domain detected: healthcare_prior_auth.",
+  "status": "IntakeParsed",
+  "case_id": "DOP-2026-HC"
+}

@@ -1,0 +1,9 @@
+{
+  "status": "pending",
+  "folder": "",
+  "notes": "UiPath Labs access not yet received. Local bridge fully functional. Import playbook: docs/LABS_IMPORT_PLAYBOOK.md",
+  "recorded_at": "2026-06-28T00:00:00+00:00",
+  "checklist_version": 30,
+  "playbook": "docs/LABS_IMPORT_PLAYBOOK.md",
+  "labs_form": "https://forms.office.com/e/uZBc5TezXA"
+}

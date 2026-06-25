@@ -1,0 +1,13 @@
+{
+  "domain": "healthcare_prior_auth",
+  "obligations": [
+    {
+      "id": "OBL-HC-001",
+      "text": "Procedures above INR 50,000 require prior authorization.",
+      "rule_type": "threshold",
+      "severity": "High",
+      "confidence": 0.92
+    }
+  ],
+  "status": "ObligationsExtracted"
+}

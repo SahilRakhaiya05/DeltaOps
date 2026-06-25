@@ -1,0 +1,51 @@
+{
+  "status": "Passed",
+  "total": 3,
+  "passed": 3,
+  "failed": 0,
+  "report_path": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-F6A3\\test_report.json",
+  "scenarios": [
+    {
+      "name": "standard",
+      "passed": true,
+      "expected": {
+        "check": "domain_rule"
+      },
+      "actual": {
+        "action": "standard_approval",
+        "auto_ok": true,
+        "reasons": [
+          "within_standard_limit"
+        ]
+      }
+    },
+    {
+      "name": "manager",
+      "passed": true,
+      "expected": {
+        "check": "domain_rule"
+      },
+      "actual": {
+        "action": "manager_approval",
+        "elevated": false,
+        "reasons": [
+          "above_manager_threshold"
+        ]
+      }
+    },
+    {
+      "name": "director",
+      "passed": true,
+      "expected": {
+        "check": "domain_rule"
+      },
+      "actual": {
+        "action": "director_approval",
+        "elevated": true,
+        "reasons": [
+          "above_director_threshold"
+        ]
+      }
+    }
+  ]
+}

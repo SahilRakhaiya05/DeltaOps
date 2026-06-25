@@ -1,0 +1,7 @@
+{
+  "risk_score": 30,
+  "risk_level": "Medium",
+  "route": "auto_stage_notify",
+  "reason": "Medium-risk change auto-staged with owner notification. All regression tests passed.",
+  "domain": "tax_gst"
+}

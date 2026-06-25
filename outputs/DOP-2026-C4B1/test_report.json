@@ -1,0 +1,65 @@
+{
+  "status": "Passed",
+  "total": 4,
+  "passed": 4,
+  "failed": 0,
+  "report_path": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-C4B1\\test_report.json",
+  "scenarios": [
+    {
+      "name": "high_volume",
+      "passed": true,
+      "expected": {
+        "check": "domain_rule"
+      },
+      "actual": {
+        "action": "enhanced_kyc_review",
+        "enhanced_kyc_required": true,
+        "reasons": [
+          "monthly_volume_above_threshold"
+        ]
+      }
+    },
+    {
+      "name": "high_risk_country",
+      "passed": true,
+      "expected": {
+        "check": "domain_rule"
+      },
+      "actual": {
+        "action": "enhanced_kyc_review",
+        "enhanced_kyc_required": true,
+        "reasons": [
+          "high_risk_country"
+        ]
+      }
+    },
+    {
+      "name": "missing_docs",
+      "passed": true,
+      "expected": {
+        "check": "domain_rule"
+      },
+      "actual": {
+        "action": "document_exception",
+        "exception_required": true,
+        "reasons": [
+          "missing_required_documents"
+        ]
+      }
+    },
+    {
+      "name": "low_risk",
+      "passed": true,
+      "expected": {
+        "check": "domain_rule"
+      },
+      "actual": {
+        "action": "standard_onboarding",
+        "standard_onboarding": true,
+        "reasons": [
+          "low_risk_eligible"
+        ]
+      }
+    }
+  ]
+}

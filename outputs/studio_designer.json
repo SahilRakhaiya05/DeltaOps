@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-06-29T04:25:24.286094+00:00",
+  "success": true,
+  "solution_id": null,
+  "designer_url": "https://cloud.uipath.com/uipatmqossbo/DefaultTenant/studio_/designer/792edf27-d6bc-4130-8610-ba46d65d7764?solutionId=445498ea-7297-40ce-f5e2-08ded37980da",
+  "designer_url_raw": "https://cloud.uipath.com/uipatmqossbo/studio_/designer/792edf27-d6bc-4130-8610-ba46d65d7764?solutionId=445498ea-7297-40ce-f5e2-08ded37980da",
+  "caseplan_valid": true,
+  "project_name": "DeltaOpsMaestroCase",
+  "solution_path": "uipath\\solution\\DeltaOps",
+  "exit_code": 0,
+  "stderr": "2026-06-29 09:55:17 INFO  [ResourceBuilder:ReconcileProjectsCommandHandler] Reconcile projects for solution {solutionKey} [object Object]\n2026-06-29 09:55:17 INFO  [ResourceBuilder:MultiFileSolutionDefinitionProvider] Reading multi-file solution definition for solution %s C:\\Users\\Admin\\Downloads\\uipath\\uipath\\solution\\DeltaOps",
+  "studio_home": "https://cloud.uipath.com/uipatmqossbo/DefaultTenant/studio_/",
+  "resources_refresh_ok": false,
+  "maestro_case_project": "uipath\\solution\\DeltaOps\\DeltaOpsMaestroCase\\project.uiproj"
+}

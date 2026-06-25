@@ -1,0 +1,24 @@
+{
+  "case_domain": "hr",
+  "policy_keywords_matched": [
+    "hr",
+    "background verification",
+    "system access",
+    "new hire"
+  ],
+  "impacted_automations": [
+    {
+      "automation_id": "AUTO-005",
+      "name": "EmployeeOnboardingBot",
+      "owner": "HROps",
+      "impact_reason": "Process domain hr matches policy domain hr.",
+      "risk_level": "Medium",
+      "recommended_patch_files": [
+        "rules/hr_policy.yaml",
+        "tests/test_hr_policy.py"
+      ]
+    }
+  ],
+  "risk_score": 10,
+  "risk_level": "Low"
+}

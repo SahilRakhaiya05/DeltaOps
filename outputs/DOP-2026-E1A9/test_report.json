@@ -1,0 +1,51 @@
+{
+  "status": "Passed",
+  "total": 3,
+  "passed": 3,
+  "failed": 0,
+  "report_path": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-E1A9\\test_report.json",
+  "scenarios": [
+    {
+      "name": "complete",
+      "passed": true,
+      "expected": {
+        "check": "domain_rule"
+      },
+      "actual": {
+        "action": "provision_access",
+        "provision_ok": true,
+        "reasons": [
+          "onboarding_complete"
+        ]
+      }
+    },
+    {
+      "name": "bg_pending",
+      "passed": true,
+      "expected": {
+        "check": "domain_rule"
+      },
+      "actual": {
+        "action": "hold_pending_verification",
+        "hold_required": true,
+        "reasons": [
+          "background_check_pending"
+        ]
+      }
+    },
+    {
+      "name": "missing_docs",
+      "passed": true,
+      "expected": {
+        "check": "domain_rule"
+      },
+      "actual": {
+        "action": "hr_exception",
+        "exception_required": true,
+        "reasons": [
+          "missing_hr_documents"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "case_domain": "tax_gst",
+  "policy_keywords_matched": [
+    "gst",
+    "tax"
+  ],
+  "impacted_automations": [
+    {
+      "automation_id": "AUTO-006",
+      "name": "GSTComplianceBot",
+      "owner": "TaxOps",
+      "impact_reason": "Process domain tax_gst matches policy domain tax_gst.",
+      "risk_level": "High",
+      "recommended_patch_files": [
+        "rules/tax_policy.yaml",
+        "tests/test_tax_policy.py"
+      ]
+    }
+  ],
+  "risk_score": 30,
+  "risk_level": "Medium"
+}

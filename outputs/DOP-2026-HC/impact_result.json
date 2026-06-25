@@ -1,0 +1,24 @@
+{
+  "case_domain": "healthcare_prior_auth",
+  "policy_keywords_matched": [
+    "prior authorization",
+    "healthcare",
+    "medical",
+    "clinical"
+  ],
+  "impacted_automations": [
+    {
+      "automation_id": "AUTO-008",
+      "name": "PriorAuthAgent",
+      "owner": "ClinicalOps",
+      "impact_reason": "Process domain healthcare_prior_auth matches policy domain healthcare_prior_auth.",
+      "risk_level": "High",
+      "recommended_patch_files": [
+        "rules/healthcare_policy.yaml",
+        "tests/test_healthcare_policy.py"
+      ]
+    }
+  ],
+  "risk_score": 55,
+  "risk_level": "High"
+}

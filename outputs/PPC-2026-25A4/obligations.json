@@ -1,0 +1,13 @@
+{
+  "domain": "banking_kyc",
+  "obligations": [
+    {
+      "id": "OBL-KYC-001",
+      "text": "Volume above INR 1,000,000 requires enhanced KYC.",
+      "rule_type": "threshold",
+      "severity": "High",
+      "confidence": 0.93
+    }
+  ],
+  "status": "ObligationsExtracted"
+}

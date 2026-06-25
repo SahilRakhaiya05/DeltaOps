@@ -1,0 +1,7 @@
+{
+  "risk_score": 10,
+  "risk_level": "Low",
+  "route": "auto_stage",
+  "reason": "Low-risk config change auto-staged. All regression tests passed.",
+  "domain": "procurement"
+}

@@ -1,0 +1,12 @@
+{
+  "title": "HR onboarding policy update",
+  "domain": "hr",
+  "deadline": "2026-09-01",
+  "case_priority": "Medium",
+  "owner": "HROps",
+  "source_type": "api",
+  "received_at": "2026-06-28T17:29:24.427601+00:00",
+  "summary": "New policy change requires automation remediation for impacted bots and rules. Domain detected: hr.",
+  "status": "IntakeParsed",
+  "case_id": "DOP-2026-770E"
+}

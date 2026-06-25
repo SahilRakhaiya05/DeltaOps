@@ -1,0 +1,36 @@
+{
+  "case_domain": "banking_kyc",
+  "policy_keywords_matched": [
+    "kyc",
+    "enhanced kyc",
+    "monthly transaction volume",
+    "high-risk country",
+    "onboarding"
+  ],
+  "impacted_automations": [
+    {
+      "automation_id": "AUTO-001",
+      "name": "CustomerOnboardingBot",
+      "owner": "OnboardingOps",
+      "impact_reason": "Process domain banking_kyc matches policy domain banking_kyc.",
+      "risk_level": "High",
+      "recommended_patch_files": [
+        "rules/kyc_policy.yaml",
+        "tests/test_kyc_policy.py"
+      ]
+    },
+    {
+      "automation_id": "AUTO-002",
+      "name": "KYC_Agent",
+      "owner": "ComplianceOps",
+      "impact_reason": "Process domain banking_kyc matches policy domain banking_kyc.",
+      "risk_level": "High",
+      "recommended_patch_files": [
+        "rules/kyc_policy.yaml",
+        "tests/test_kyc_policy.py"
+      ]
+    }
+  ],
+  "risk_score": 65,
+  "risk_level": "High"
+}

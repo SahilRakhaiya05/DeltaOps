@@ -1,0 +1,12 @@
+{
+  "title": "Procurement approval threshold update",
+  "domain": "procurement",
+  "deadline": "2026-08-01",
+  "case_priority": "Medium",
+  "owner": "ProcurementOps",
+  "source_type": "email",
+  "received_at": "2026-06-29T04:26:49.994590+00:00",
+  "summary": "New policy change requires automation remediation for impacted bots and rules. Domain detected: procurement.",
+  "status": "IntakeParsed",
+  "case_id": "DOP-2026-PROC"
+}

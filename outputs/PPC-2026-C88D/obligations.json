@@ -1,0 +1,15 @@
+{
+  "obligations": [
+    {
+      "id": "OBL-001",
+      "text": "Monthly transaction volume above INR 1,000,000 requires enhanced KYC.",
+      "rule_type": "threshold",
+      "threshold_value": 1000000,
+      "threshold_currency": "INR",
+      "action_required": "route_to_enhanced_kyc",
+      "severity": "High",
+      "confidence": 0.93
+    }
+  ],
+  "status": "ObligationsExtracted"
+}

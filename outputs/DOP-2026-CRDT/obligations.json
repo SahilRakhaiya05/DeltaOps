@@ -1,0 +1,20 @@
+{
+  "domain": "banking_credit",
+  "obligations": [
+    {
+      "id": "OBL-CR-001",
+      "text": "Unsecured exposure above INR 2,000,000 requires manual review.",
+      "rule_type": "threshold",
+      "severity": "High",
+      "confidence": 0.9
+    },
+    {
+      "id": "OBL-CR-002",
+      "text": "Credit score below minimum triggers decline.",
+      "rule_type": "routing",
+      "severity": "High",
+      "confidence": 0.88
+    }
+  ],
+  "status": "ObligationsExtracted"
+}

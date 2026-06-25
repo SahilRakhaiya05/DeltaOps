@@ -1,0 +1,7 @@
+{
+  "risk_score": 55,
+  "risk_level": "High",
+  "route": "human_review_required",
+  "reason": "Customer-facing regulated KYC automation changed and all tests passed, but compliance approval is required before staging. All regression tests passed.",
+  "domain": "banking_credit"
+}

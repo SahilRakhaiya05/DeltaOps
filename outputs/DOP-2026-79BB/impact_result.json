@@ -1,0 +1,25 @@
+{
+  "case_domain": "procurement",
+  "policy_keywords_matched": [
+    "procurement",
+    "purchase",
+    "vendor",
+    "approval threshold",
+    "purchase request"
+  ],
+  "impacted_automations": [
+    {
+      "automation_id": "AUTO-004",
+      "name": "ProcurementApprovalBot",
+      "owner": "ProcurementOps",
+      "impact_reason": "Process domain procurement matches policy domain procurement.",
+      "risk_level": "Medium",
+      "recommended_patch_files": [
+        "rules/procurement_policy.yaml",
+        "tests/test_procurement_policy.py"
+      ]
+    }
+  ],
+  "risk_score": 10,
+  "risk_level": "Low"
+}

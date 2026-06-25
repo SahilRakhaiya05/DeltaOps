@@ -1,0 +1,13 @@
+{
+  "ready": true,
+  "track": "Track 1: UiPath Maestro Case",
+  "labs_required_for_cloud": true,
+  "local_demo_ready": true,
+  "playbooks": {
+    "no_labs": "docs/NO_LABS_SUBMISSION_GUIDE.md",
+    "labs_import": "docs/LABS_IMPORT_PLAYBOOK.md",
+    "resources": "docs/AGENTHACK_RESOURCES_MAP.md"
+  },
+  "devpost": "https://uipath-agenthack.devpost.com/",
+  "labs_form": "https://forms.office.com/e/uZBc5TezXA"
+}

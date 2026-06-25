@@ -1,0 +1,12 @@
+{
+  "title": "Enhanced KYC threshold update",
+  "domain": "banking_kyc",
+  "deadline": "2026-07-15",
+  "case_priority": "High",
+  "owner": "ComplianceOps",
+  "source_type": "email",
+  "received_at": "2026-06-28T16:52:32.140600+00:00",
+  "summary": "New policy change requires automation remediation for impacted bots and rules. Domain detected: banking_kyc.",
+  "status": "IntakeParsed",
+  "case_id": "DOP-2026-6C1E"
+}

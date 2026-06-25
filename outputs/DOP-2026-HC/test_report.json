@@ -1,0 +1,51 @@
+{
+  "status": "Passed",
+  "total": 3,
+  "passed": 3,
+  "failed": 0,
+  "report_path": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-HC\\test_report.json",
+  "scenarios": [
+    {
+      "name": "auto",
+      "passed": true,
+      "expected": {
+        "check": "domain_rule"
+      },
+      "actual": {
+        "action": "auto_approve",
+        "auto_approved": true,
+        "reasons": [
+          "routine_procedure"
+        ]
+      }
+    },
+    {
+      "name": "prior_auth",
+      "passed": true,
+      "expected": {
+        "check": "domain_rule"
+      },
+      "actual": {
+        "action": "prior_auth_required",
+        "prior_auth_required": true,
+        "reasons": [
+          "cost_above_threshold"
+        ]
+      }
+    },
+    {
+      "name": "experimental",
+      "passed": true,
+      "expected": {
+        "check": "domain_rule"
+      },
+      "actual": {
+        "action": "clinical_review",
+        "review_required": true,
+        "reasons": [
+          "experimental_procedure"
+        ]
+      }
+    }
+  ]
+}

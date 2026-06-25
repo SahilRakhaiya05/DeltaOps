@@ -1,0 +1,24 @@
+{
+  "case_domain": "security_access",
+  "policy_keywords_matched": [
+    "access control",
+    "security",
+    "privileged",
+    "mfa"
+  ],
+  "impacted_automations": [
+    {
+      "automation_id": "AUTO-009",
+      "name": "AccessProvisioningBot",
+      "owner": "SecurityOps",
+      "impact_reason": "Process domain security_access matches policy domain security_access.",
+      "risk_level": "High",
+      "recommended_patch_files": [
+        "rules/security_policy.yaml",
+        "tests/test_security_policy.py"
+      ]
+    }
+  ],
+  "risk_score": 30,
+  "risk_level": "Medium"
+}

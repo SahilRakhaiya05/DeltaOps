@@ -1,0 +1,13 @@
+{
+  "domain": "procurement",
+  "obligations": [
+    {
+      "id": "OBL-PR-001",
+      "text": "Purchases above INR 500,000 require director approval.",
+      "rule_type": "threshold",
+      "severity": "Medium",
+      "confidence": 0.92
+    }
+  ],
+  "status": "ObligationsExtracted"
+}

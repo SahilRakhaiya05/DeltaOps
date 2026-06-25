@@ -1,0 +1,69 @@
+{
+  "checked_at": "2026-06-29T04:26:45.902658+00:00",
+  "logged_in": true,
+  "organization": "uipatmqossbo",
+  "tenant": "DefaultTenant",
+  "designer_url": "https://cloud.uipath.com/uipatmqossbo/DefaultTenant/studio_/designer/792edf27-d6bc-4130-8610-ba46d65d7764?solutionId=445498ea-7297-40ce-f5e2-08ded37980da",
+  "studio_home": "https://cloud.uipath.com/uipatmqossbo/DefaultTenant/studio_/",
+  "solution_id": null,
+  "steps": [
+    {
+      "id": "cli",
+      "label": "UiPath CLI installed",
+      "done": true,
+      "command": "npm install -g @uipath/cli"
+    },
+    {
+      "id": "login",
+      "label": "Logged in to Automation Cloud",
+      "done": true,
+      "command": "uip login",
+      "detail": "uipatmqossbo / DefaultTenant"
+    },
+    {
+      "id": "local_api",
+      "label": "Local DeltaOps API running",
+      "done": true,
+      "command": "npm run start",
+      "detail": "http://localhost:8000"
+    },
+    {
+      "id": "solution",
+      "label": "Maestro Case solution scaffolded",
+      "done": true,
+      "detail": "uipath\\solution\\DeltaOps"
+    },
+    {
+      "id": "pack",
+      "label": "Solution packed (.zip)",
+      "done": true,
+      "command": "npm run solution:pack"
+    },
+    {
+      "id": "studio",
+      "label": "Uploaded to Studio Web editor",
+      "done": true,
+      "command": "npm run studio:upload",
+      "detail": "https://cloud.uipath.com/uipatmqossbo/DefaultTenant/studio_/designer/792edf27-d6bc-4130-8610-ba46d65d7764?solutionId=445498ea-7297-40ce-f5e2-08ded37980da"
+    },
+    {
+      "id": "publish",
+      "label": "Published to Orchestrator feed",
+      "done": false,
+      "command": "npm run cloud:publish",
+      "optional": true
+    },
+    {
+      "id": "deploy",
+      "label": "Deployed to Orchestrator folder",
+      "done": false,
+      "command": "npm run cloud:deploy",
+      "optional": true
+    }
+  ],
+  "ready_for_studio": true,
+  "ready_for_local_demo": true,
+  "progress": "6/6",
+  "open_studio_command": "npm run studio:open",
+  "upload_studio_command": "npm run studio:upload"
+}

@@ -1,0 +1,27 @@
+{
+  "domain": "banking_kyc",
+  "obligations": [
+    {
+      "id": "OBL-KYC-001",
+      "text": "Volume above INR 1,000,000 requires enhanced KYC.",
+      "rule_type": "threshold",
+      "severity": "High",
+      "confidence": 0.93
+    },
+    {
+      "id": "OBL-KYC-002",
+      "text": "High-risk country requires enhanced KYC.",
+      "rule_type": "routing",
+      "severity": "High",
+      "confidence": 0.91
+    },
+    {
+      "id": "OBL-KYC-003",
+      "text": "Missing documents create exception.",
+      "rule_type": "documentation",
+      "severity": "Medium",
+      "confidence": 0.89
+    }
+  ],
+  "status": "ObligationsExtracted"
+}

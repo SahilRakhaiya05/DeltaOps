@@ -1,0 +1,12 @@
+{
+  "title": "Credit policy update",
+  "domain": "banking_credit",
+  "deadline": "2026-08-01",
+  "case_priority": "Medium",
+  "owner": "CreditOps",
+  "source_type": "regulatory_feed",
+  "received_at": "2026-06-28T18:18:47.852124+00:00",
+  "summary": "New policy change requires automation remediation for impacted bots and rules. Domain detected: banking_credit.",
+  "status": "IntakeParsed",
+  "case_id": "DOP-2026-9ECF"
+}

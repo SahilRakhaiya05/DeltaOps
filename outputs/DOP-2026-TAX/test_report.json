@@ -1,0 +1,51 @@
+{
+  "status": "Passed",
+  "total": 3,
+  "passed": 3,
+  "failed": 0,
+  "report_path": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-TAX\\test_report.json",
+  "scenarios": [
+    {
+      "name": "registration_required",
+      "passed": true,
+      "expected": {
+        "check": "domain_rule"
+      },
+      "actual": {
+        "action": "mandatory_registration",
+        "registration_required": true,
+        "reasons": [
+          "revenue_above_threshold"
+        ]
+      }
+    },
+    {
+      "name": "interstate_b2b",
+      "passed": true,
+      "expected": {
+        "check": "domain_rule"
+      },
+      "actual": {
+        "action": "igst_applicable",
+        "tax_rate": 18,
+        "reasons": [
+          "interstate_b2b"
+        ]
+      }
+    },
+    {
+      "name": "standard",
+      "passed": true,
+      "expected": {
+        "check": "domain_rule"
+      },
+      "actual": {
+        "action": "standard_gst",
+        "tax_rate": 18,
+        "reasons": [
+          "standard_domestic"
+        ]
+      }
+    }
+  ]
+}

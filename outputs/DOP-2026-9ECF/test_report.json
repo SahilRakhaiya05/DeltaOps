@@ -1,0 +1,65 @@
+{
+  "status": "Passed",
+  "total": 4,
+  "passed": 4,
+  "failed": 0,
+  "report_path": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-9ECF\\test_report.json",
+  "scenarios": [
+    {
+      "name": "auto_approve",
+      "passed": true,
+      "expected": {
+        "check": "domain_rule"
+      },
+      "actual": {
+        "action": "auto_approve",
+        "approved": true,
+        "reasons": [
+          "within_policy_limits"
+        ]
+      }
+    },
+    {
+      "name": "low_score_decline",
+      "passed": true,
+      "expected": {
+        "check": "domain_rule"
+      },
+      "actual": {
+        "action": "decline_application",
+        "declined": true,
+        "reasons": [
+          "credit_score_below_minimum"
+        ]
+      }
+    },
+    {
+      "name": "high_exposure_review",
+      "passed": true,
+      "expected": {
+        "check": "domain_rule"
+      },
+      "actual": {
+        "action": "manual_credit_review",
+        "review_required": true,
+        "reasons": [
+          "exposure_above_limit"
+        ]
+      }
+    },
+    {
+      "name": "high_risk_sector",
+      "passed": true,
+      "expected": {
+        "check": "domain_rule"
+      },
+      "actual": {
+        "action": "manual_credit_review",
+        "review_required": true,
+        "reasons": [
+          "high_risk_sector"
+        ]
+      }
+    }
+  ]
+}
