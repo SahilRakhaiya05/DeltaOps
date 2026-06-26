@@ -1,0 +1,29 @@
+---
+description: DeltaOps UiPath Maestro Case hackathon project rules
+globs: **/*
+alwaysApply: true
+---
+
+# DeltaOps
+
+Universal enterprise change-remediation system — UiPath AgentHack 2026, Track 1 Maestro Case.
+
+## UiPath CLI integration
+
+Use `@uipath/cli` and installed skills (`uip skills install --agent cursor --local`).
+
+Key skills: uipath-maestro-case, uipath-api-workflow, uipath-agents, uipath-platform, uipath-solution.
+
+## Coding agent workflow (Codex / Cursor / Claude)
+
+1. Read `codex_prompts/CODEX_MASTER.md` and AGENTS.md
+2. Use prompt from `codex_prompts/prompts.json` for the target domain
+3. Patch rules/tests only in allowed directories
+4. Run `python -m pytest -q` after every change
+5. Run `npm run codex:workflow` and update `outputs/codex_patch_summary.md`
+
+## Case lifecycle statuses
+
+New → IntakeParsed → ObligationsExtracted → ImpactMapped → RemediationPlanned → PatchGenerated → ValidationPassed → HumanReviewRequired → Staged → Closed
+
+## Do not overbuild unrelated features. Every change needs tests.
