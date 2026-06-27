@@ -1,0 +1,321 @@
+{
+  "case_id": "DOP-2026-SEC",
+  "created_at": "2026-06-28T17:34:51.311919+00:00",
+  "status": "Closed",
+  "raw_policy_text": "Security Access Control Update \u2014 Effective 2026-06-15\n\nPrivileged roles (admin, root, superuser) require MFA before access grant.\nOff-hours access requests require manager approval.\n\nOwner: SecurityOps\nDomain: security_access",
+  "source_type": "email",
+  "source_name": "InformationOps",
+  "retry_count": 0,
+  "history": [
+    {
+      "timestamp": "2026-06-28T17:34:51.311919+00:00",
+      "stage": "Intake",
+      "status": "New",
+      "message": "Case created"
+    },
+    {
+      "timestamp": "2026-06-28T17:34:51.312921+00:00",
+      "stage": "Intake",
+      "status": "IntakeParsed",
+      "message": "Parsed: Policy change update"
+    },
+    {
+      "timestamp": "2026-06-28T17:34:51.313919+00:00",
+      "stage": "Obligations",
+      "status": "ObligationsExtracted",
+      "message": "2 obligations extracted"
+    },
+    {
+      "timestamp": "2026-06-28T17:34:51.315430+00:00",
+      "stage": "Impact",
+      "status": "ImpactMapped",
+      "message": "1 automations impacted"
+    },
+    {
+      "timestamp": "2026-06-28T17:34:51.315430+00:00",
+      "stage": "Remediation",
+      "status": "RemediationPlanned",
+      "message": "rule_config_patch"
+    },
+    {
+      "timestamp": "2026-06-28T17:34:51.316442+00:00",
+      "stage": "Patch",
+      "status": "PatchGenerated",
+      "message": "Coding agent patch applied"
+    },
+    {
+      "timestamp": "2026-06-28T17:34:51.318441+00:00",
+      "stage": "Validation",
+      "status": "ValidationRunning",
+      "message": "Running regression tests"
+    },
+    {
+      "timestamp": "2026-06-28T17:34:51.321455+00:00",
+      "stage": "Validation",
+      "status": "ValidationPassed",
+      "message": "3/3 passed"
+    },
+    {
+      "timestamp": "2026-06-28T17:34:51.325461+00:00",
+      "stage": "Deployment",
+      "status": "Staged",
+      "message": "Staged successfully"
+    },
+    {
+      "timestamp": "2026-06-28T17:34:51.328952+00:00",
+      "stage": "Audit",
+      "status": "AuditGenerated",
+      "message": "Evidence pack generated"
+    },
+    {
+      "timestamp": "2026-06-28T17:34:51.328952+00:00",
+      "stage": "Closure",
+      "status": "Closed",
+      "message": "Case closed successfully"
+    }
+  ],
+  "intake": {
+    "title": "Policy change update",
+    "domain": "security_access",
+    "deadline": "2026-06-15",
+    "case_priority": "Medium",
+    "owner": "SecurityOps",
+    "source_type": "email",
+    "received_at": "2026-06-28T17:34:51.312921+00:00",
+    "summary": "New policy change requires automation remediation for impacted bots and rules. Domain detected: security_access.",
+    "status": "IntakeParsed",
+    "case_id": "DOP-2026-SEC"
+  },
+  "title": "Policy change update",
+  "domain": "security_access",
+  "deadline": "2026-06-15",
+  "owner": "SecurityOps",
+  "obligations": {
+    "domain": "security_access",
+    "obligations": [
+      {
+        "id": "OBL-SEC-001",
+        "text": "Privileged roles require MFA.",
+        "rule_type": "access",
+        "severity": "Critical",
+        "confidence": 0.95
+      },
+      {
+        "id": "OBL-SEC-002",
+        "text": "Off-hours access requires manager approval.",
+        "rule_type": "access",
+        "severity": "High",
+        "confidence": 0.9
+      }
+    ],
+    "status": "ObligationsExtracted"
+  },
+  "impact": {
+    "case_domain": "security_access",
+    "policy_keywords_matched": [
+      "access control",
+      "security",
+      "privileged",
+      "mfa"
+    ],
+    "impacted_automations": [
+      {
+        "automation_id": "AUTO-009",
+        "name": "AccessProvisioningBot",
+        "owner": "SecurityOps",
+        "impact_reason": "Process domain security_access matches policy domain security_access.",
+        "risk_level": "High",
+        "recommended_patch_files": [
+          "rules/security_policy.yaml",
+          "tests/test_security_policy.py"
+        ]
+      }
+    ],
+    "risk_score": 30,
+    "risk_level": "Medium"
+  },
+  "risk_score": 30,
+  "risk_level": "Medium",
+  "remediation": {
+    "remediation_type": "rule_config_patch",
+    "files_to_patch": [
+      "rules/security_policy.yaml",
+      "tests/test_security_policy.py"
+    ],
+    "validation_plan": [
+      "high volume customer routes to enhanced KYC",
+      "high country risk customer routes to enhanced KYC",
+      "low risk customer continues normal onboarding",
+      "missing documents creates exception"
+    ],
+    "deployment_path": "staging_first",
+    "human_review_required": false,
+    "status": "RemediationPlanned"
+  },
+  "patch_summary": "# Patch Summary \u2014 DOP-2026-SEC\n\n**Domain:** security_access\n**Coding agent:** Codex / Grok Build\n**Date:** 2026-06-28\n\n## Files changed\n\n- `rules/security_policy.yaml`\n- `tests/test_security_policy.py`\n\n## Validation\n\n- Rules: `rules/security_policy.yaml`\n- Tests: `tests/test_security_policy.py`\n- Command: `python -m pytest -q`\n\n## UiPath CLI\n\nUse `uip skills install --agent codex --local` when CLI credentials available.",
+  "validation": {
+    "status": "Passed",
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "report_path": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-SEC\\test_report.json",
+    "scenarios": [
+      {
+        "name": "grant",
+        "passed": true,
+        "expected": {
+          "check": "domain_rule"
+        },
+        "actual": {
+          "action": "grant_access",
+          "granted": true,
+          "reasons": [
+            "policy_compliant"
+          ]
+        }
+      },
+      {
+        "name": "deny_no_mfa",
+        "passed": true,
+        "expected": {
+          "check": "domain_rule"
+        },
+        "actual": {
+          "action": "deny_access",
+          "denied": true,
+          "reasons": [
+            "privileged_role_requires_mfa"
+          ]
+        }
+      },
+      {
+        "name": "off_hours",
+        "passed": true,
+        "expected": {
+          "check": "domain_rule"
+        },
+        "actual": {
+          "action": "escalate_access",
+          "escalation_required": true,
+          "reasons": [
+            "off_hours_access"
+          ]
+        }
+      }
+    ]
+  },
+  "risk_route": {
+    "risk_score": 30,
+    "risk_level": "Medium",
+    "route": "auto_stage_notify",
+    "reason": "Medium-risk change auto-staged with owner notification. All regression tests passed.",
+    "domain": "security_access"
+  },
+  "deployment": {
+    "status": "Staged",
+    "deployment_mode": "mock",
+    "staged_at": "2026-06-28T17:34:51.324437+00:00",
+    "environment": "DeltaOps.Staging",
+    "orchestrator_assets": {
+      "KYC_RULE_VERSION": "1.0.0",
+      "KYC_MONTHLY_VOLUME_THRESHOLD_INR": 0,
+      "DeltaOps.DeploymentMode": "mock"
+    },
+    "tickets": {
+      "jira": {
+        "key": "CHG-4821",
+        "summary": "Stage KYC policy v1.0.0 \u2014 threshold INR 0",
+        "status": "Ready for staging"
+      },
+      "servicenow": {
+        "number": "CHG004821",
+        "state": "Scheduled"
+      }
+    },
+    "notifications": [
+      {
+        "channel": "slack",
+        "message": "KYC policy v1.0.0 staged. Threshold: INR 0."
+      },
+      {
+        "channel": "teams",
+        "message": "DeltaOps: KYC remediation staged for OnboardingOps review."
+      }
+    ],
+    "orchestrator": {
+      "system": "orchestrator",
+      "folder": "DeltaOps",
+      "assets_updated": {
+        "KYC_RULE_VERSION": "1.0.0",
+        "KYC_MONTHLY_VOLUME_THRESHOLD_INR": 0,
+        "DeltaOps.Environment": "Staging",
+        "DeltaOps.DeploymentMode": "mock",
+        "DeltaOps.RiskThresholds": "{\"high\": 50, \"critical\": 80}"
+      },
+      "updated_at": "2026-06-28T17:34:51.324437+00:00",
+      "status": "success"
+    },
+    "integrations": {
+      "jira": {
+        "system": "jira",
+        "key": "CHG-SEC",
+        "summary": "Policy change update",
+        "priority": "Medium",
+        "status": "Ready for staging",
+        "url": "https://jira.example.com/browse/CHG-SEC",
+        "created_at": "2026-06-28T17:34:51.324437+00:00"
+      },
+      "servicenow": {
+        "system": "servicenow",
+        "number": "CHG002026SEC",
+        "short_description": "Policy change update",
+        "state": "Scheduled",
+        "url": "https://servicenow.example.com/nav_to.do?uri=change_request.do?sys_id=2026SEC",
+        "created_at": "2026-06-28T17:34:51.324437+00:00"
+      },
+      "slack": {
+        "system": "slack",
+        "channel": "#compliance-ops",
+        "message": "Case DOP-2026-SEC staged: Policy change update",
+        "delivered_at": "2026-06-28T17:34:51.324437+00:00",
+        "status": "sent"
+      },
+      "teams": {
+        "system": "teams",
+        "channel": "OnboardingOps",
+        "message": "DeltaOps: Policy change update ready in staging",
+        "delivered_at": "2026-06-28T17:34:51.324437+00:00",
+        "status": "sent"
+      },
+      "github_pr": {
+        "system": "github",
+        "repo": "deltaops",
+        "branch": "codex-kyc-policy-patch",
+        "pr_number": 42,
+        "title": "[DOP-2026-SEC] Policy remediation patch",
+        "files_changed": [
+          "rules/security_policy.yaml",
+          "tests/test_security_policy.py"
+        ],
+        "url": "https://github.com/example/deltaops/pull/42",
+        "status": "open",
+        "created_at": "2026-06-28T17:34:51.324437+00:00"
+      }
+    },
+    "release_note": "Staged security_access policy v1.0.0 for case DOP-2026-SEC"
+  },
+  "audit_pack": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-SEC\\audit_evidence_pack.md",
+  "artifacts": {
+    "audit_evidence_pack": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-SEC\\audit_evidence_pack.md",
+    "codex_patch_summary": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-SEC\\codex_patch_summary.md",
+    "deployment_status": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-SEC\\deployment_status.json",
+    "impact_result": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-SEC\\impact_result.json",
+    "intake_result": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-SEC\\intake_result.json",
+    "obligations": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-SEC\\obligations.json",
+    "release_note": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-SEC\\release_note.json",
+    "remediation_plan": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-SEC\\remediation_plan.json",
+    "risk_route": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-SEC\\risk_route.json",
+    "test_report": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-SEC\\test_report.json"
+  },
+  "updated_at": "2026-06-28T17:34:51.329940+00:00"
+}

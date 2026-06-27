@@ -1,0 +1,315 @@
+{
+  "case_id": "DOP-2026-1C72",
+  "created_at": "2026-06-29T04:08:11.704922+00:00",
+  "status": "Closed",
+  "raw_policy_text": "Procurement Approval Threshold Update \u2014 Effective 2026-08-01\n\nPurchase requests above INR 500,000 require director-level approval before vendor selection.\n\nOwner: ProcurementOps\nDomain: procurement",
+  "source_type": "api",
+  "source_name": "FinanceOps",
+  "retry_count": 0,
+  "history": [
+    {
+      "timestamp": "2026-06-29T04:08:11.704922+00:00",
+      "stage": "Intake",
+      "status": "New",
+      "message": "Case created"
+    },
+    {
+      "timestamp": "2026-06-29T04:08:11.706287+00:00",
+      "stage": "Intake",
+      "status": "IntakeParsed",
+      "message": "Parsed: Procurement approval threshold update"
+    },
+    {
+      "timestamp": "2026-06-29T04:08:11.706287+00:00",
+      "stage": "Obligations",
+      "status": "ObligationsExtracted",
+      "message": "1 obligations extracted"
+    },
+    {
+      "timestamp": "2026-06-29T04:08:11.709622+00:00",
+      "stage": "Impact",
+      "status": "ImpactMapped",
+      "message": "1 automations impacted"
+    },
+    {
+      "timestamp": "2026-06-29T04:08:11.709622+00:00",
+      "stage": "Remediation",
+      "status": "RemediationPlanned",
+      "message": "rule_config_patch"
+    },
+    {
+      "timestamp": "2026-06-29T04:08:11.710625+00:00",
+      "stage": "Patch",
+      "status": "PatchGenerated",
+      "message": "Coding agent patch applied"
+    },
+    {
+      "timestamp": "2026-06-29T04:08:11.723094+00:00",
+      "stage": "Validation",
+      "status": "ValidationRunning",
+      "message": "Running regression tests"
+    },
+    {
+      "timestamp": "2026-06-29T04:08:11.725527+00:00",
+      "stage": "Validation",
+      "status": "ValidationPassed",
+      "message": "3/3 passed"
+    },
+    {
+      "timestamp": "2026-06-29T04:08:11.731155+00:00",
+      "stage": "Deployment",
+      "status": "Staged",
+      "message": "Staged successfully"
+    },
+    {
+      "timestamp": "2026-06-29T04:08:11.732539+00:00",
+      "stage": "Audit",
+      "status": "AuditGenerated",
+      "message": "Evidence pack generated"
+    },
+    {
+      "timestamp": "2026-06-29T04:08:11.732539+00:00",
+      "stage": "Closure",
+      "status": "Closed",
+      "message": "Case closed successfully"
+    }
+  ],
+  "intake": {
+    "title": "Procurement approval threshold update",
+    "domain": "procurement",
+    "deadline": "2026-08-01",
+    "case_priority": "Medium",
+    "owner": "ProcurementOps",
+    "source_type": "api",
+    "received_at": "2026-06-29T04:08:11.706287+00:00",
+    "summary": "New policy change requires automation remediation for impacted bots and rules. Domain detected: procurement.",
+    "status": "IntakeParsed",
+    "case_id": "DOP-2026-1C72"
+  },
+  "title": "Procurement approval threshold update",
+  "domain": "procurement",
+  "deadline": "2026-08-01",
+  "owner": "ProcurementOps",
+  "obligations": {
+    "domain": "procurement",
+    "obligations": [
+      {
+        "id": "OBL-PR-001",
+        "text": "Purchases above INR 500,000 require director approval.",
+        "rule_type": "threshold",
+        "severity": "Medium",
+        "confidence": 0.92
+      }
+    ],
+    "status": "ObligationsExtracted"
+  },
+  "impact": {
+    "case_domain": "procurement",
+    "policy_keywords_matched": [
+      "procurement",
+      "purchase",
+      "vendor",
+      "approval threshold",
+      "purchase request"
+    ],
+    "impacted_automations": [
+      {
+        "automation_id": "AUTO-004",
+        "name": "ProcurementApprovalBot",
+        "owner": "ProcurementOps",
+        "impact_reason": "Process domain procurement matches policy domain procurement.",
+        "risk_level": "Medium",
+        "recommended_patch_files": [
+          "rules/procurement_policy.yaml",
+          "tests/test_procurement_policy.py"
+        ]
+      }
+    ],
+    "risk_score": 10,
+    "risk_level": "Low"
+  },
+  "risk_score": 10,
+  "risk_level": "Low",
+  "remediation": {
+    "remediation_type": "rule_config_patch",
+    "files_to_patch": [
+      "rules/procurement_policy.yaml",
+      "tests/test_procurement_policy.py"
+    ],
+    "validation_plan": [
+      "high volume customer routes to enhanced KYC",
+      "high country risk customer routes to enhanced KYC",
+      "low risk customer continues normal onboarding",
+      "missing documents creates exception"
+    ],
+    "deployment_path": "staging_first",
+    "human_review_required": false,
+    "status": "RemediationPlanned"
+  },
+  "patch_summary": "# Patch Summary \u2014 DOP-2026-1C72\n\n**Domain:** procurement\n**Coding agent:** Codex / Grok Build\n**Date:** 2026-06-29\n\n## Files changed\n\n- `rules/procurement_policy.yaml`\n- `tests/test_procurement_policy.py`\n\n## Validation\n\n- Rules: `rules/procurement_policy.yaml`\n- Tests: `tests/test_procurement_policy.py`\n- Command: `python -m pytest -q`\n\n## UiPath CLI\n\nUse `uip skills install --agent codex --local` when CLI credentials available.",
+  "validation": {
+    "status": "Passed",
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "report_path": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-1C72\\test_report.json",
+    "scenarios": [
+      {
+        "name": "standard",
+        "passed": true,
+        "expected": {
+          "check": "domain_rule"
+        },
+        "actual": {
+          "action": "standard_approval",
+          "auto_ok": true,
+          "reasons": [
+            "within_standard_limit"
+          ]
+        }
+      },
+      {
+        "name": "manager",
+        "passed": true,
+        "expected": {
+          "check": "domain_rule"
+        },
+        "actual": {
+          "action": "manager_approval",
+          "elevated": false,
+          "reasons": [
+            "above_manager_threshold"
+          ]
+        }
+      },
+      {
+        "name": "director",
+        "passed": true,
+        "expected": {
+          "check": "domain_rule"
+        },
+        "actual": {
+          "action": "director_approval",
+          "elevated": true,
+          "reasons": [
+            "above_director_threshold"
+          ]
+        }
+      }
+    ]
+  },
+  "risk_route": {
+    "risk_score": 10,
+    "risk_level": "Low",
+    "route": "auto_stage",
+    "reason": "Low-risk config change auto-staged. All regression tests passed.",
+    "domain": "procurement"
+  },
+  "deployment": {
+    "status": "Staged",
+    "deployment_mode": "mock",
+    "staged_at": "2026-06-29T04:08:11.730151+00:00",
+    "environment": "DeltaOps.Staging",
+    "orchestrator_assets": {
+      "KYC_RULE_VERSION": "1.0.0",
+      "KYC_MONTHLY_VOLUME_THRESHOLD_INR": 0,
+      "DeltaOps.DeploymentMode": "mock"
+    },
+    "tickets": {
+      "jira": {
+        "key": "CHG-4821",
+        "summary": "Stage KYC policy v1.0.0 \u2014 threshold INR 0",
+        "status": "Ready for staging"
+      },
+      "servicenow": {
+        "number": "CHG004821",
+        "state": "Scheduled"
+      }
+    },
+    "notifications": [
+      {
+        "channel": "slack",
+        "message": "KYC policy v1.0.0 staged. Threshold: INR 0."
+      },
+      {
+        "channel": "teams",
+        "message": "DeltaOps: KYC remediation staged for OnboardingOps review."
+      }
+    ],
+    "orchestrator": {
+      "system": "orchestrator",
+      "folder": "DeltaOps",
+      "assets_updated": {
+        "KYC_RULE_VERSION": "1.0.0",
+        "KYC_MONTHLY_VOLUME_THRESHOLD_INR": 0,
+        "DeltaOps.Environment": "Staging",
+        "DeltaOps.DeploymentMode": "mock",
+        "DeltaOps.RiskThresholds": "{\"high\": 50, \"critical\": 80}"
+      },
+      "updated_at": "2026-06-29T04:08:11.730151+00:00",
+      "status": "success"
+    },
+    "integrations": {
+      "jira": {
+        "system": "jira",
+        "key": "CHG-1C72",
+        "summary": "Procurement approval threshold update",
+        "priority": "Low",
+        "status": "Ready for staging",
+        "url": "https://jira.example.com/browse/CHG-1C72",
+        "created_at": "2026-06-29T04:08:11.730151+00:00"
+      },
+      "servicenow": {
+        "system": "servicenow",
+        "number": "CHG0020261C72",
+        "short_description": "Procurement approval threshold update",
+        "state": "Scheduled",
+        "url": "https://servicenow.example.com/nav_to.do?uri=change_request.do?sys_id=20261C72",
+        "created_at": "2026-06-29T04:08:11.730151+00:00"
+      },
+      "slack": {
+        "system": "slack",
+        "channel": "#compliance-ops",
+        "message": "Case DOP-2026-1C72 staged: Procurement approval threshold update",
+        "delivered_at": "2026-06-29T04:08:11.730151+00:00",
+        "status": "sent"
+      },
+      "teams": {
+        "system": "teams",
+        "channel": "OnboardingOps",
+        "message": "DeltaOps: Procurement approval threshold update ready in staging",
+        "delivered_at": "2026-06-29T04:08:11.730151+00:00",
+        "status": "sent"
+      },
+      "github_pr": {
+        "system": "github",
+        "repo": "deltaops",
+        "branch": "codex-kyc-policy-patch",
+        "pr_number": 42,
+        "title": "[DOP-2026-1C72] Policy remediation patch",
+        "files_changed": [
+          "rules/procurement_policy.yaml",
+          "tests/test_procurement_policy.py"
+        ],
+        "url": "https://github.com/example/deltaops/pull/42",
+        "status": "open",
+        "created_at": "2026-06-29T04:08:11.730151+00:00"
+      }
+    },
+    "release_note": "Staged procurement policy v1.0.0 for case DOP-2026-1C72"
+  },
+  "audit_pack": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-1C72\\audit_evidence_pack.md",
+  "artifacts": {
+    "audit_evidence_pack": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-1C72\\audit_evidence_pack.md",
+    "codex_patch_summary": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-1C72\\codex_patch_summary.md",
+    "deployment_status": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-1C72\\deployment_status.json",
+    "impact_result": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-1C72\\impact_result.json",
+    "intake_result": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-1C72\\intake_result.json",
+    "obligations": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-1C72\\obligations.json",
+    "release_note": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-1C72\\release_note.json",
+    "remediation_plan": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-1C72\\remediation_plan.json",
+    "risk_route": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-1C72\\risk_route.json",
+    "test_report": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-1C72\\test_report.json"
+  },
+  "updated_at": "2026-06-29T04:08:11.733544+00:00"
+}

@@ -1,0 +1,314 @@
+{
+  "case_id": "DOP-2026-1FD6",
+  "created_at": "2026-06-28T18:06:23.841388+00:00",
+  "status": "Closed",
+  "raw_policy_text": "HR Onboarding Policy Update \u2014 Effective 2026-09-01\n\nAll new hires must complete background verification before system access is provisioned.\n\nOwner: HROps\nDomain: hr",
+  "source_type": "api",
+  "source_name": "HumanOps",
+  "retry_count": 0,
+  "history": [
+    {
+      "timestamp": "2026-06-28T18:06:23.841388+00:00",
+      "stage": "Intake",
+      "status": "New",
+      "message": "Case created"
+    },
+    {
+      "timestamp": "2026-06-28T18:06:23.841388+00:00",
+      "stage": "Intake",
+      "status": "IntakeParsed",
+      "message": "Parsed: HR onboarding policy update"
+    },
+    {
+      "timestamp": "2026-06-28T18:06:23.843917+00:00",
+      "stage": "Obligations",
+      "status": "ObligationsExtracted",
+      "message": "1 obligations extracted"
+    },
+    {
+      "timestamp": "2026-06-28T18:06:23.851457+00:00",
+      "stage": "Impact",
+      "status": "ImpactMapped",
+      "message": "1 automations impacted"
+    },
+    {
+      "timestamp": "2026-06-28T18:06:23.851457+00:00",
+      "stage": "Remediation",
+      "status": "RemediationPlanned",
+      "message": "rule_config_patch"
+    },
+    {
+      "timestamp": "2026-06-28T18:06:23.852457+00:00",
+      "stage": "Patch",
+      "status": "PatchGenerated",
+      "message": "Coding agent patch applied"
+    },
+    {
+      "timestamp": "2026-06-28T18:06:23.855460+00:00",
+      "stage": "Validation",
+      "status": "ValidationRunning",
+      "message": "Running regression tests"
+    },
+    {
+      "timestamp": "2026-06-28T18:06:23.859459+00:00",
+      "stage": "Validation",
+      "status": "ValidationPassed",
+      "message": "3/3 passed"
+    },
+    {
+      "timestamp": "2026-06-28T18:06:23.865765+00:00",
+      "stage": "Deployment",
+      "status": "Staged",
+      "message": "Staged successfully"
+    },
+    {
+      "timestamp": "2026-06-28T18:06:23.868278+00:00",
+      "stage": "Audit",
+      "status": "AuditGenerated",
+      "message": "Evidence pack generated"
+    },
+    {
+      "timestamp": "2026-06-28T18:06:23.868278+00:00",
+      "stage": "Closure",
+      "status": "Closed",
+      "message": "Case closed successfully"
+    }
+  ],
+  "intake": {
+    "title": "HR onboarding policy update",
+    "domain": "hr",
+    "deadline": "2026-09-01",
+    "case_priority": "Medium",
+    "owner": "HROps",
+    "source_type": "api",
+    "received_at": "2026-06-28T18:06:23.841388+00:00",
+    "summary": "New policy change requires automation remediation for impacted bots and rules. Domain detected: hr.",
+    "status": "IntakeParsed",
+    "case_id": "DOP-2026-1FD6"
+  },
+  "title": "HR onboarding policy update",
+  "domain": "hr",
+  "deadline": "2026-09-01",
+  "owner": "HROps",
+  "obligations": {
+    "domain": "hr",
+    "obligations": [
+      {
+        "id": "OBL-HR-001",
+        "text": "Background verification required before access provisioning.",
+        "rule_type": "documentation",
+        "severity": "High",
+        "confidence": 0.91
+      }
+    ],
+    "status": "ObligationsExtracted"
+  },
+  "impact": {
+    "case_domain": "hr",
+    "policy_keywords_matched": [
+      "hr",
+      "background verification",
+      "system access",
+      "new hire"
+    ],
+    "impacted_automations": [
+      {
+        "automation_id": "AUTO-005",
+        "name": "EmployeeOnboardingBot",
+        "owner": "HROps",
+        "impact_reason": "Process domain hr matches policy domain hr.",
+        "risk_level": "Medium",
+        "recommended_patch_files": [
+          "rules/hr_policy.yaml",
+          "tests/test_hr_policy.py"
+        ]
+      }
+    ],
+    "risk_score": 10,
+    "risk_level": "Low"
+  },
+  "risk_score": 10,
+  "risk_level": "Low",
+  "remediation": {
+    "remediation_type": "rule_config_patch",
+    "files_to_patch": [
+      "rules/hr_policy.yaml",
+      "tests/test_hr_policy.py"
+    ],
+    "validation_plan": [
+      "high volume customer routes to enhanced KYC",
+      "high country risk customer routes to enhanced KYC",
+      "low risk customer continues normal onboarding",
+      "missing documents creates exception"
+    ],
+    "deployment_path": "staging_first",
+    "human_review_required": false,
+    "status": "RemediationPlanned"
+  },
+  "patch_summary": "# Patch Summary \u2014 DOP-2026-1FD6\n\n**Domain:** hr\n**Coding agent:** Codex / Grok Build\n**Date:** 2026-06-28\n\n## Files changed\n\n- `rules/hr_policy.yaml`\n- `tests/test_hr_policy.py`\n\n## Validation\n\n- Rules: `rules/hr_policy.yaml`\n- Tests: `tests/test_hr_policy.py`\n- Command: `python -m pytest -q`\n\n## UiPath CLI\n\nUse `uip skills install --agent codex --local` when CLI credentials available.",
+  "validation": {
+    "status": "Passed",
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "report_path": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-1FD6\\test_report.json",
+    "scenarios": [
+      {
+        "name": "complete",
+        "passed": true,
+        "expected": {
+          "check": "domain_rule"
+        },
+        "actual": {
+          "action": "provision_access",
+          "provision_ok": true,
+          "reasons": [
+            "onboarding_complete"
+          ]
+        }
+      },
+      {
+        "name": "bg_pending",
+        "passed": true,
+        "expected": {
+          "check": "domain_rule"
+        },
+        "actual": {
+          "action": "hold_pending_verification",
+          "hold_required": true,
+          "reasons": [
+            "background_check_pending"
+          ]
+        }
+      },
+      {
+        "name": "missing_docs",
+        "passed": true,
+        "expected": {
+          "check": "domain_rule"
+        },
+        "actual": {
+          "action": "hr_exception",
+          "exception_required": true,
+          "reasons": [
+            "missing_hr_documents"
+          ]
+        }
+      }
+    ]
+  },
+  "risk_route": {
+    "risk_score": 10,
+    "risk_level": "Low",
+    "route": "auto_stage",
+    "reason": "Low-risk config change auto-staged. All regression tests passed.",
+    "domain": "hr"
+  },
+  "deployment": {
+    "status": "Staged",
+    "deployment_mode": "mock",
+    "staged_at": "2026-06-28T18:06:23.864771+00:00",
+    "environment": "DeltaOps.Staging",
+    "orchestrator_assets": {
+      "KYC_RULE_VERSION": "1.0.0",
+      "KYC_MONTHLY_VOLUME_THRESHOLD_INR": 0,
+      "DeltaOps.DeploymentMode": "mock"
+    },
+    "tickets": {
+      "jira": {
+        "key": "CHG-4821",
+        "summary": "Stage KYC policy v1.0.0 \u2014 threshold INR 0",
+        "status": "Ready for staging"
+      },
+      "servicenow": {
+        "number": "CHG004821",
+        "state": "Scheduled"
+      }
+    },
+    "notifications": [
+      {
+        "channel": "slack",
+        "message": "KYC policy v1.0.0 staged. Threshold: INR 0."
+      },
+      {
+        "channel": "teams",
+        "message": "DeltaOps: KYC remediation staged for OnboardingOps review."
+      }
+    ],
+    "orchestrator": {
+      "system": "orchestrator",
+      "folder": "DeltaOps",
+      "assets_updated": {
+        "KYC_RULE_VERSION": "1.0.0",
+        "KYC_MONTHLY_VOLUME_THRESHOLD_INR": 0,
+        "DeltaOps.Environment": "Staging",
+        "DeltaOps.DeploymentMode": "mock",
+        "DeltaOps.RiskThresholds": "{\"high\": 50, \"critical\": 80}"
+      },
+      "updated_at": "2026-06-28T18:06:23.864771+00:00",
+      "status": "success"
+    },
+    "integrations": {
+      "jira": {
+        "system": "jira",
+        "key": "CHG-1FD6",
+        "summary": "HR onboarding policy update",
+        "priority": "Low",
+        "status": "Ready for staging",
+        "url": "https://jira.example.com/browse/CHG-1FD6",
+        "created_at": "2026-06-28T18:06:23.864771+00:00"
+      },
+      "servicenow": {
+        "system": "servicenow",
+        "number": "CHG0020261FD6",
+        "short_description": "HR onboarding policy update",
+        "state": "Scheduled",
+        "url": "https://servicenow.example.com/nav_to.do?uri=change_request.do?sys_id=20261FD6",
+        "created_at": "2026-06-28T18:06:23.864771+00:00"
+      },
+      "slack": {
+        "system": "slack",
+        "channel": "#compliance-ops",
+        "message": "Case DOP-2026-1FD6 staged: HR onboarding policy update",
+        "delivered_at": "2026-06-28T18:06:23.864771+00:00",
+        "status": "sent"
+      },
+      "teams": {
+        "system": "teams",
+        "channel": "OnboardingOps",
+        "message": "DeltaOps: HR onboarding policy update ready in staging",
+        "delivered_at": "2026-06-28T18:06:23.864771+00:00",
+        "status": "sent"
+      },
+      "github_pr": {
+        "system": "github",
+        "repo": "deltaops",
+        "branch": "codex-kyc-policy-patch",
+        "pr_number": 42,
+        "title": "[DOP-2026-1FD6] Policy remediation patch",
+        "files_changed": [
+          "rules/hr_policy.yaml",
+          "tests/test_hr_policy.py"
+        ],
+        "url": "https://github.com/example/deltaops/pull/42",
+        "status": "open",
+        "created_at": "2026-06-28T18:06:23.864771+00:00"
+      }
+    },
+    "release_note": "Staged hr policy v1.0.0 for case DOP-2026-1FD6"
+  },
+  "audit_pack": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-1FD6\\audit_evidence_pack.md",
+  "artifacts": {
+    "audit_evidence_pack": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-1FD6\\audit_evidence_pack.md",
+    "codex_patch_summary": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-1FD6\\codex_patch_summary.md",
+    "deployment_status": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-1FD6\\deployment_status.json",
+    "impact_result": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-1FD6\\impact_result.json",
+    "intake_result": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-1FD6\\intake_result.json",
+    "obligations": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-1FD6\\obligations.json",
+    "release_note": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-1FD6\\release_note.json",
+    "remediation_plan": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-1FD6\\remediation_plan.json",
+    "risk_route": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-1FD6\\risk_route.json",
+    "test_report": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-1FD6\\test_report.json"
+  },
+  "updated_at": "2026-06-28T18:06:23.870290+00:00"
+}

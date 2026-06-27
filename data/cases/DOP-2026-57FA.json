@@ -1,0 +1,497 @@
+{
+  "case_id": "DOP-2026-57FA",
+  "created_at": "2026-06-29T03:35:14.546841+00:00",
+  "status": "Closed",
+  "raw_policy_text": "Enhanced KYC Policy Update \u2014 Effective 2026-07-15\n\nCustomers with monthly transaction volume above INR 1,000,000 or high-risk country exposure must go through enhanced KYC before onboarding.\n\nAll onboarding flows must collect identity proof, address proof, and source of funds. Missing required documents must create an exception for manual review.\n\nLow-risk customers with complete documentation may continue standard onboarding.\n\nOwner: ComplianceOps\nDomain: banking_kyc",
+  "source_type": "api",
+  "source_name": "ComplianceOps",
+  "retry_count": 0,
+  "history": [
+    {
+      "timestamp": "2026-06-29T03:35:14.546841+00:00",
+      "stage": "Intake",
+      "status": "New",
+      "message": "Case created"
+    },
+    {
+      "timestamp": "2026-06-29T03:35:14.546841+00:00",
+      "stage": "Intake",
+      "status": "IntakeParsed",
+      "message": "Parsed: Enhanced KYC threshold update"
+    },
+    {
+      "timestamp": "2026-06-29T03:35:14.546841+00:00",
+      "stage": "Obligations",
+      "status": "ObligationsExtracted",
+      "message": "3 obligations extracted"
+    },
+    {
+      "timestamp": "2026-06-29T03:35:14.552598+00:00",
+      "stage": "Impact",
+      "status": "ImpactMapped",
+      "message": "2 automations impacted"
+    },
+    {
+      "timestamp": "2026-06-29T03:35:14.552598+00:00",
+      "stage": "Remediation",
+      "status": "RemediationPlanned",
+      "message": "rule_config_patch"
+    },
+    {
+      "timestamp": "2026-06-29T03:35:14.552598+00:00",
+      "stage": "Patch",
+      "status": "PatchGenerated",
+      "message": "Coding agent patch applied"
+    },
+    {
+      "timestamp": "2026-06-29T03:35:14.553837+00:00",
+      "stage": "Validation",
+      "status": "ValidationRunning",
+      "message": "Running regression tests"
+    },
+    {
+      "timestamp": "2026-06-29T03:35:14.555961+00:00",
+      "stage": "Validation",
+      "status": "ValidationPassed",
+      "message": "4/4 passed"
+    },
+    {
+      "timestamp": "2026-06-29T03:35:14.555961+00:00",
+      "stage": "Governance",
+      "status": "HumanReviewRequired",
+      "message": "Customer-facing regulated KYC automation changed and all tests passed, but compliance approval is required before staging. All regression tests passed."
+    },
+    {
+      "timestamp": "2026-06-29T03:35:14.581796+00:00",
+      "stage": "Deployment",
+      "status": "Staged",
+      "message": "Staged after approval"
+    },
+    {
+      "timestamp": "2026-06-29T03:35:14.582655+00:00",
+      "stage": "Audit",
+      "status": "AuditGenerated",
+      "message": "Evidence pack generated"
+    },
+    {
+      "timestamp": "2026-06-29T03:35:14.582655+00:00",
+      "stage": "Closure",
+      "status": "Closed",
+      "message": "Case closed after approval"
+    }
+  ],
+  "intake": {
+    "title": "Enhanced KYC threshold update",
+    "domain": "banking_kyc",
+    "deadline": "2026-07-15",
+    "case_priority": "High",
+    "owner": "ComplianceOps",
+    "source_type": "api",
+    "received_at": "2026-06-29T03:35:14.546841+00:00",
+    "summary": "New policy change requires automation remediation for impacted bots and rules. Domain detected: banking_kyc.",
+    "status": "IntakeParsed",
+    "case_id": "DOP-2026-57FA"
+  },
+  "title": "Enhanced KYC threshold update",
+  "domain": "banking_kyc",
+  "deadline": "2026-07-15",
+  "owner": "ComplianceOps",
+  "obligations": {
+    "domain": "banking_kyc",
+    "obligations": [
+      {
+        "id": "OBL-KYC-001",
+        "text": "Volume above INR 1,000,000 requires enhanced KYC.",
+        "rule_type": "threshold",
+        "severity": "High",
+        "confidence": 0.93
+      },
+      {
+        "id": "OBL-KYC-002",
+        "text": "High-risk country requires enhanced KYC.",
+        "rule_type": "routing",
+        "severity": "High",
+        "confidence": 0.91
+      },
+      {
+        "id": "OBL-KYC-003",
+        "text": "Missing documents create exception.",
+        "rule_type": "documentation",
+        "severity": "Medium",
+        "confidence": 0.89
+      }
+    ],
+    "status": "ObligationsExtracted"
+  },
+  "impact": {
+    "case_domain": "banking_kyc",
+    "policy_keywords_matched": [
+      "kyc",
+      "enhanced kyc",
+      "monthly transaction volume",
+      "high-risk country",
+      "onboarding"
+    ],
+    "impacted_automations": [
+      {
+        "automation_id": "AUTO-001",
+        "name": "CustomerOnboardingBot",
+        "owner": "OnboardingOps",
+        "impact_reason": "Process domain banking_kyc matches policy domain banking_kyc.",
+        "risk_level": "High",
+        "recommended_patch_files": [
+          "rules/kyc_policy.yaml",
+          "tests/test_kyc_policy.py"
+        ]
+      },
+      {
+        "automation_id": "AUTO-002",
+        "name": "KYC_Agent",
+        "owner": "ComplianceOps",
+        "impact_reason": "Process domain banking_kyc matches policy domain banking_kyc.",
+        "risk_level": "High",
+        "recommended_patch_files": [
+          "rules/kyc_policy.yaml",
+          "tests/test_kyc_policy.py"
+        ]
+      }
+    ],
+    "risk_score": 65,
+    "risk_level": "High"
+  },
+  "risk_score": 65,
+  "risk_level": "High",
+  "remediation": {
+    "remediation_type": "rule_config_patch",
+    "files_to_patch": [
+      "rules/kyc_policy.yaml",
+      "tests/test_kyc_policy.py"
+    ],
+    "validation_plan": [
+      "high volume customer routes to enhanced KYC",
+      "high country risk customer routes to enhanced KYC",
+      "low risk customer continues normal onboarding",
+      "missing documents creates exception"
+    ],
+    "deployment_path": "staging_first",
+    "human_review_required": true,
+    "status": "RemediationPlanned"
+  },
+  "patch_summary": "# Patch Summary \u2014 DOP-2026-57FA\n\n**Domain:** banking_kyc\n**Coding agent:** Codex / Grok Build\n**Date:** 2026-06-29\n\n## Files changed\n\n- `rules/kyc_policy.yaml`\n- `tests/test_kyc_policy.py`\n\n## Validation\n\n- Rules: `rules/kyc_policy.yaml`\n- Tests: `tests/test_kyc_policy.py`\n- Command: `python -m pytest -q`\n\n## UiPath CLI\n\nUse `uip skills install --agent codex --local` when CLI credentials available.",
+  "validation": {
+    "status": "Passed",
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "report_path": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-57FA\\test_report.json",
+    "scenarios": [
+      {
+        "name": "high_volume",
+        "passed": true,
+        "expected": {
+          "check": "domain_rule"
+        },
+        "actual": {
+          "action": "enhanced_kyc_review",
+          "enhanced_kyc_required": true,
+          "reasons": [
+            "monthly_volume_above_threshold"
+          ]
+        }
+      },
+      {
+        "name": "high_risk_country",
+        "passed": true,
+        "expected": {
+          "check": "domain_rule"
+        },
+        "actual": {
+          "action": "enhanced_kyc_review",
+          "enhanced_kyc_required": true,
+          "reasons": [
+            "high_risk_country"
+          ]
+        }
+      },
+      {
+        "name": "missing_docs",
+        "passed": true,
+        "expected": {
+          "check": "domain_rule"
+        },
+        "actual": {
+          "action": "document_exception",
+          "exception_required": true,
+          "reasons": [
+            "missing_required_documents"
+          ]
+        }
+      },
+      {
+        "name": "low_risk",
+        "passed": true,
+        "expected": {
+          "check": "domain_rule"
+        },
+        "actual": {
+          "action": "standard_onboarding",
+          "standard_onboarding": true,
+          "reasons": [
+            "low_risk_eligible"
+          ]
+        }
+      }
+    ]
+  },
+  "risk_route": {
+    "risk_score": 65,
+    "risk_level": "High",
+    "route": "human_review_required",
+    "reason": "Customer-facing regulated KYC automation changed and all tests passed, but compliance approval is required before staging. All regression tests passed.",
+    "domain": "banking_kyc"
+  },
+  "human_task": {
+    "task_id": "HT-DOP-2026-57FA",
+    "reviewer_role": "Compliance Lead",
+    "fields": {
+      "policy_summary": "New policy change requires automation remediation for impacted bots and rules. Domain detected: banking_kyc.",
+      "obligations": [
+        {
+          "id": "OBL-KYC-001",
+          "text": "Volume above INR 1,000,000 requires enhanced KYC.",
+          "rule_type": "threshold",
+          "severity": "High",
+          "confidence": 0.93
+        },
+        {
+          "id": "OBL-KYC-002",
+          "text": "High-risk country requires enhanced KYC.",
+          "rule_type": "routing",
+          "severity": "High",
+          "confidence": 0.91
+        },
+        {
+          "id": "OBL-KYC-003",
+          "text": "Missing documents create exception.",
+          "rule_type": "documentation",
+          "severity": "Medium",
+          "confidence": 0.89
+        }
+      ],
+      "impacted_automations": [
+        {
+          "automation_id": "AUTO-001",
+          "name": "CustomerOnboardingBot",
+          "owner": "OnboardingOps",
+          "impact_reason": "Process domain banking_kyc matches policy domain banking_kyc.",
+          "risk_level": "High",
+          "recommended_patch_files": [
+            "rules/kyc_policy.yaml",
+            "tests/test_kyc_policy.py"
+          ]
+        },
+        {
+          "automation_id": "AUTO-002",
+          "name": "KYC_Agent",
+          "owner": "ComplianceOps",
+          "impact_reason": "Process domain banking_kyc matches policy domain banking_kyc.",
+          "risk_level": "High",
+          "recommended_patch_files": [
+            "rules/kyc_policy.yaml",
+            "tests/test_kyc_policy.py"
+          ]
+        }
+      ],
+      "files_changed": [
+        "rules/kyc_policy.yaml",
+        "tests/test_kyc_policy.py"
+      ],
+      "test_result": {
+        "status": "Passed",
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "report_path": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-57FA\\test_report.json",
+        "scenarios": [
+          {
+            "name": "high_volume",
+            "passed": true,
+            "expected": {
+              "check": "domain_rule"
+            },
+            "actual": {
+              "action": "enhanced_kyc_review",
+              "enhanced_kyc_required": true,
+              "reasons": [
+                "monthly_volume_above_threshold"
+              ]
+            }
+          },
+          {
+            "name": "high_risk_country",
+            "passed": true,
+            "expected": {
+              "check": "domain_rule"
+            },
+            "actual": {
+              "action": "enhanced_kyc_review",
+              "enhanced_kyc_required": true,
+              "reasons": [
+                "high_risk_country"
+              ]
+            }
+          },
+          {
+            "name": "missing_docs",
+            "passed": true,
+            "expected": {
+              "check": "domain_rule"
+            },
+            "actual": {
+              "action": "document_exception",
+              "exception_required": true,
+              "reasons": [
+                "missing_required_documents"
+              ]
+            }
+          },
+          {
+            "name": "low_risk",
+            "passed": true,
+            "expected": {
+              "check": "domain_rule"
+            },
+            "actual": {
+              "action": "standard_onboarding",
+              "standard_onboarding": true,
+              "reasons": [
+                "low_risk_eligible"
+              ]
+            }
+          }
+        ]
+      },
+      "risk_score": 65,
+      "risk_reason": "Customer-facing regulated KYC automation changed and all tests passed, but compliance approval is required before staging. All regression tests passed."
+    },
+    "actions": [
+      "Approve staging",
+      "Reject patch",
+      "Escalate"
+    ]
+  },
+  "updated_at": "2026-06-29T03:35:14.583656+00:00",
+  "approval_record": {
+    "approval_id": "APR-57FA",
+    "reviewer": "Compliance Lead",
+    "decision": "Approved",
+    "comments": "Approved by Compliance Lead",
+    "timestamp": "2026-06-29T03:35:14.578834+00:00"
+  },
+  "deployment": {
+    "status": "Staged",
+    "deployment_mode": "mock",
+    "staged_at": "2026-06-29T03:35:14.580800+00:00",
+    "environment": "DeltaOps.Staging",
+    "orchestrator_assets": {
+      "KYC_RULE_VERSION": "1.0.0",
+      "KYC_MONTHLY_VOLUME_THRESHOLD_INR": 1000000,
+      "DeltaOps.DeploymentMode": "mock"
+    },
+    "tickets": {
+      "jira": {
+        "key": "CHG-4821",
+        "summary": "Stage KYC policy v1.0.0 \u2014 threshold INR 1,000,000",
+        "status": "Ready for staging"
+      },
+      "servicenow": {
+        "number": "CHG004821",
+        "state": "Scheduled"
+      }
+    },
+    "notifications": [
+      {
+        "channel": "slack",
+        "message": "KYC policy v1.0.0 staged. Threshold: INR 1,000,000."
+      },
+      {
+        "channel": "teams",
+        "message": "DeltaOps: KYC remediation staged for OnboardingOps review."
+      }
+    ],
+    "orchestrator": {
+      "system": "orchestrator",
+      "folder": "DeltaOps",
+      "assets_updated": {
+        "KYC_RULE_VERSION": "1.0.0",
+        "KYC_MONTHLY_VOLUME_THRESHOLD_INR": 1000000,
+        "DeltaOps.Environment": "Staging",
+        "DeltaOps.DeploymentMode": "mock",
+        "DeltaOps.RiskThresholds": "{\"high\": 50, \"critical\": 80}"
+      },
+      "updated_at": "2026-06-29T03:35:14.580800+00:00",
+      "status": "success"
+    },
+    "integrations": {
+      "jira": {
+        "system": "jira",
+        "key": "CHG-57FA",
+        "summary": "Enhanced KYC threshold update",
+        "priority": "High",
+        "status": "Ready for staging",
+        "url": "https://jira.example.com/browse/CHG-57FA",
+        "created_at": "2026-06-29T03:35:14.580800+00:00"
+      },
+      "servicenow": {
+        "system": "servicenow",
+        "number": "CHG00202657FA",
+        "short_description": "Enhanced KYC threshold update",
+        "state": "Scheduled",
+        "url": "https://servicenow.example.com/nav_to.do?uri=change_request.do?sys_id=202657FA",
+        "created_at": "2026-06-29T03:35:14.580800+00:00"
+      },
+      "slack": {
+        "system": "slack",
+        "channel": "#compliance-ops",
+        "message": "Case DOP-2026-57FA staged: Enhanced KYC threshold update",
+        "delivered_at": "2026-06-29T03:35:14.580800+00:00",
+        "status": "sent"
+      },
+      "teams": {
+        "system": "teams",
+        "channel": "OnboardingOps",
+        "message": "DeltaOps: Enhanced KYC threshold update ready in staging",
+        "delivered_at": "2026-06-29T03:35:14.580800+00:00",
+        "status": "sent"
+      },
+      "github_pr": {
+        "system": "github",
+        "repo": "deltaops",
+        "branch": "codex-kyc-policy-patch",
+        "pr_number": 42,
+        "title": "[DOP-2026-57FA] Policy remediation patch",
+        "files_changed": [
+          "rules/kyc_policy.yaml",
+          "tests/test_kyc_policy.py"
+        ],
+        "url": "https://github.com/example/deltaops/pull/42",
+        "status": "open",
+        "created_at": "2026-06-29T03:35:14.580800+00:00"
+      }
+    },
+    "release_note": "Staged banking_kyc policy v1.0.0 for case DOP-2026-57FA"
+  },
+  "audit_pack": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-57FA\\audit_evidence_pack.md",
+  "artifacts": {
+    "audit_evidence_pack": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-57FA\\audit_evidence_pack.md",
+    "codex_patch_summary": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-57FA\\codex_patch_summary.md",
+    "deployment_status": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-57FA\\deployment_status.json",
+    "impact_result": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-57FA\\impact_result.json",
+    "intake_result": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-57FA\\intake_result.json",
+    "obligations": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-57FA\\obligations.json",
+    "release_note": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-57FA\\release_note.json",
+    "remediation_plan": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-57FA\\remediation_plan.json",
+    "risk_route": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-57FA\\risk_route.json",
+    "test_report": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-57FA\\test_report.json"
+  }
+}

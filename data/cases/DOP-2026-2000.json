@@ -1,0 +1,57 @@
+{
+  "case_id": "DOP-2026-2000",
+  "created_at": "2026-06-28T18:15:35.476015+00:00",
+  "status": "Closed",
+  "raw_policy_text": "KYC policy update. Domain: banking_kyc",
+  "source_type": "api",
+  "source_name": "ComplianceOps",
+  "retry_count": 0,
+  "history": [
+    {
+      "timestamp": "2026-06-28T18:15:35.476015+00:00",
+      "stage": "Intake",
+      "status": "New",
+      "message": "Case created"
+    },
+    {
+      "timestamp": "2026-06-28T18:15:35.476015+00:00",
+      "stage": "Intake",
+      "status": "IntakeParsed",
+      "message": "Parsed: Enhanced KYC threshold update"
+    },
+    {
+      "timestamp": "2026-06-28T18:15:35.477517+00:00",
+      "stage": "Obligations",
+      "status": "AuditGenerated",
+      "message": "No obligations found"
+    },
+    {
+      "timestamp": "2026-06-28T18:15:35.477517+00:00",
+      "stage": "Closure",
+      "status": "Closed",
+      "message": "Closed as informational"
+    }
+  ],
+  "intake": {
+    "title": "Enhanced KYC threshold update",
+    "domain": "banking_kyc",
+    "deadline": null,
+    "case_priority": "High",
+    "owner": "ComplianceOps",
+    "source_type": "api",
+    "received_at": "2026-06-28T18:15:35.476015+00:00",
+    "summary": "New policy change requires automation remediation for impacted bots and rules. Domain detected: banking_kyc.",
+    "status": "IntakeParsed",
+    "case_id": "DOP-2026-2000"
+  },
+  "title": "Enhanced KYC threshold update",
+  "domain": "banking_kyc",
+  "deadline": null,
+  "owner": "ComplianceOps",
+  "obligations": {
+    "domain": "banking_kyc",
+    "obligations": [],
+    "status": "NoObligationsFound"
+  },
+  "updated_at": "2026-06-28T18:15:35.477517+00:00"
+}

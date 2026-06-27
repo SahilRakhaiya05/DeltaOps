@@ -1,0 +1,286 @@
+{
+  "case_id": "DOP-2026-INS",
+  "created_at": "2026-06-28T17:34:51.230336+00:00",
+  "status": "HumanReviewRequired",
+  "raw_policy_text": "Insurance Claims Policy Update \u2014 Effective 2026-09-01\n\nClaims above INR 100,000 require manual settlement review.\nFraud score above 0.7 triggers investigation workflow.\n\nOwner: ClaimsOps\nDomain: insurance_claims",
+  "source_type": "email",
+  "source_name": "ClaimsOps",
+  "retry_count": 0,
+  "history": [
+    {
+      "timestamp": "2026-06-28T17:34:51.230336+00:00",
+      "stage": "Intake",
+      "status": "New",
+      "message": "Case created"
+    },
+    {
+      "timestamp": "2026-06-28T17:34:51.230336+00:00",
+      "stage": "Intake",
+      "status": "IntakeParsed",
+      "message": "Parsed: Policy change update"
+    },
+    {
+      "timestamp": "2026-06-28T17:34:51.232034+00:00",
+      "stage": "Obligations",
+      "status": "ObligationsExtracted",
+      "message": "1 obligations extracted"
+    },
+    {
+      "timestamp": "2026-06-28T17:34:51.233045+00:00",
+      "stage": "Impact",
+      "status": "ImpactMapped",
+      "message": "1 automations impacted"
+    },
+    {
+      "timestamp": "2026-06-28T17:34:51.233045+00:00",
+      "stage": "Remediation",
+      "status": "RemediationPlanned",
+      "message": "rule_config_patch"
+    },
+    {
+      "timestamp": "2026-06-28T17:34:51.235575+00:00",
+      "stage": "Patch",
+      "status": "PatchGenerated",
+      "message": "Coding agent patch applied"
+    },
+    {
+      "timestamp": "2026-06-28T17:34:51.237563+00:00",
+      "stage": "Validation",
+      "status": "ValidationRunning",
+      "message": "Running regression tests"
+    },
+    {
+      "timestamp": "2026-06-28T17:34:51.239564+00:00",
+      "stage": "Validation",
+      "status": "ValidationPassed",
+      "message": "3/3 passed"
+    },
+    {
+      "timestamp": "2026-06-28T17:34:51.241580+00:00",
+      "stage": "Governance",
+      "status": "HumanReviewRequired",
+      "message": "Customer-facing regulated KYC automation changed and all tests passed, but compliance approval is required before staging. All regression tests passed."
+    }
+  ],
+  "intake": {
+    "title": "Policy change update",
+    "domain": "insurance_claims",
+    "deadline": "2026-09-01",
+    "case_priority": "Medium",
+    "owner": "ClaimsOps",
+    "source_type": "email",
+    "received_at": "2026-06-28T17:34:51.230336+00:00",
+    "summary": "New policy change requires automation remediation for impacted bots and rules. Domain detected: insurance_claims.",
+    "status": "IntakeParsed",
+    "case_id": "DOP-2026-INS"
+  },
+  "title": "Policy change update",
+  "domain": "insurance_claims",
+  "deadline": "2026-09-01",
+  "owner": "ClaimsOps",
+  "obligations": {
+    "domain": "insurance_claims",
+    "obligations": [
+      {
+        "id": "OBL-IN-001",
+        "text": "Claims above INR 100,000 require manual settlement.",
+        "rule_type": "threshold",
+        "severity": "Medium",
+        "confidence": 0.9
+      }
+    ],
+    "status": "ObligationsExtracted"
+  },
+  "impact": {
+    "case_domain": "insurance_claims",
+    "policy_keywords_matched": [
+      "insurance",
+      "claim",
+      "settlement"
+    ],
+    "impacted_automations": [
+      {
+        "automation_id": "AUTO-007",
+        "name": "ClaimsSettlementBot",
+        "owner": "ClaimsOps",
+        "impact_reason": "Process domain insurance_claims matches policy domain insurance_claims.",
+        "risk_level": "High",
+        "recommended_patch_files": [
+          "rules/insurance_policy.yaml",
+          "tests/test_insurance_policy.py"
+        ]
+      }
+    ],
+    "risk_score": 55,
+    "risk_level": "High"
+  },
+  "risk_score": 55,
+  "risk_level": "High",
+  "remediation": {
+    "remediation_type": "rule_config_patch",
+    "files_to_patch": [
+      "rules/insurance_policy.yaml",
+      "tests/test_insurance_policy.py"
+    ],
+    "validation_plan": [
+      "high volume customer routes to enhanced KYC",
+      "high country risk customer routes to enhanced KYC",
+      "low risk customer continues normal onboarding",
+      "missing documents creates exception"
+    ],
+    "deployment_path": "staging_first",
+    "human_review_required": true,
+    "status": "RemediationPlanned"
+  },
+  "patch_summary": "# Patch Summary \u2014 DOP-2026-INS\n\n**Domain:** insurance_claims\n**Coding agent:** Codex / Grok Build\n**Date:** 2026-06-28\n\n## Files changed\n\n- `rules/insurance_policy.yaml`\n- `tests/test_insurance_policy.py`\n\n## Validation\n\n- Rules: `rules/insurance_policy.yaml`\n- Tests: `tests/test_insurance_policy.py`\n- Command: `python -m pytest -q`\n\n## UiPath CLI\n\nUse `uip skills install --agent codex --local` when CLI credentials available.",
+  "validation": {
+    "status": "Passed",
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "report_path": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-INS\\test_report.json",
+    "scenarios": [
+      {
+        "name": "auto_settle",
+        "passed": true,
+        "expected": {
+          "check": "domain_rule"
+        },
+        "actual": {
+          "action": "auto_settle",
+          "auto_settled": true,
+          "reasons": [
+            "within_auto_limit"
+          ]
+        }
+      },
+      {
+        "name": "manual",
+        "passed": true,
+        "expected": {
+          "check": "domain_rule"
+        },
+        "actual": {
+          "action": "manual_settlement",
+          "manual_review": true,
+          "reasons": [
+            "above_auto_settlement_limit"
+          ]
+        }
+      },
+      {
+        "name": "fraud",
+        "passed": true,
+        "expected": {
+          "check": "domain_rule"
+        },
+        "actual": {
+          "action": "fraud_investigation",
+          "investigation_required": true,
+          "reasons": [
+            "high_fraud_score"
+          ]
+        }
+      }
+    ]
+  },
+  "risk_route": {
+    "risk_score": 55,
+    "risk_level": "High",
+    "route": "human_review_required",
+    "reason": "Customer-facing regulated KYC automation changed and all tests passed, but compliance approval is required before staging. All regression tests passed.",
+    "domain": "insurance_claims"
+  },
+  "human_task": {
+    "task_id": "HT-DOP-2026-INS",
+    "reviewer_role": "Compliance Lead",
+    "fields": {
+      "policy_summary": "New policy change requires automation remediation for impacted bots and rules. Domain detected: insurance_claims.",
+      "obligations": [
+        {
+          "id": "OBL-IN-001",
+          "text": "Claims above INR 100,000 require manual settlement.",
+          "rule_type": "threshold",
+          "severity": "Medium",
+          "confidence": 0.9
+        }
+      ],
+      "impacted_automations": [
+        {
+          "automation_id": "AUTO-007",
+          "name": "ClaimsSettlementBot",
+          "owner": "ClaimsOps",
+          "impact_reason": "Process domain insurance_claims matches policy domain insurance_claims.",
+          "risk_level": "High",
+          "recommended_patch_files": [
+            "rules/insurance_policy.yaml",
+            "tests/test_insurance_policy.py"
+          ]
+        }
+      ],
+      "files_changed": [
+        "rules/insurance_policy.yaml",
+        "tests/test_insurance_policy.py"
+      ],
+      "test_result": {
+        "status": "Passed",
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "report_path": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-INS\\test_report.json",
+        "scenarios": [
+          {
+            "name": "auto_settle",
+            "passed": true,
+            "expected": {
+              "check": "domain_rule"
+            },
+            "actual": {
+              "action": "auto_settle",
+              "auto_settled": true,
+              "reasons": [
+                "within_auto_limit"
+              ]
+            }
+          },
+          {
+            "name": "manual",
+            "passed": true,
+            "expected": {
+              "check": "domain_rule"
+            },
+            "actual": {
+              "action": "manual_settlement",
+              "manual_review": true,
+              "reasons": [
+                "above_auto_settlement_limit"
+              ]
+            }
+          },
+          {
+            "name": "fraud",
+            "passed": true,
+            "expected": {
+              "check": "domain_rule"
+            },
+            "actual": {
+              "action": "fraud_investigation",
+              "investigation_required": true,
+              "reasons": [
+                "high_fraud_score"
+              ]
+            }
+          }
+        ]
+      },
+      "risk_score": 55,
+      "risk_reason": "Customer-facing regulated KYC automation changed and all tests passed, but compliance approval is required before staging. All regression tests passed."
+    },
+    "actions": [
+      "Approve staging",
+      "Reject patch",
+      "Escalate"
+    ]
+  },
+  "updated_at": "2026-06-28T17:34:51.241580+00:00"
+}

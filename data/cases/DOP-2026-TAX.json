@@ -1,0 +1,319 @@
+{
+  "case_id": "DOP-2026-TAX",
+  "created_at": "2026-06-28T17:34:51.196233+00:00",
+  "status": "Closed",
+  "raw_policy_text": "GST Policy Update \u2014 Effective 2026-07-01\n\nBusinesses with annual revenue above INR 2,000,000 must register for GST.\nInterstate B2B supplies require IGST at 18%.\n\nOwner: TaxOps\nDomain: tax_gst",
+  "source_type": "email",
+  "source_name": "TaxOps",
+  "retry_count": 0,
+  "history": [
+    {
+      "timestamp": "2026-06-28T17:34:51.196233+00:00",
+      "stage": "Intake",
+      "status": "New",
+      "message": "Case created"
+    },
+    {
+      "timestamp": "2026-06-28T17:34:51.196233+00:00",
+      "stage": "Intake",
+      "status": "IntakeParsed",
+      "message": "Parsed: Policy change update"
+    },
+    {
+      "timestamp": "2026-06-28T17:34:51.198108+00:00",
+      "stage": "Obligations",
+      "status": "ObligationsExtracted",
+      "message": "2 obligations extracted"
+    },
+    {
+      "timestamp": "2026-06-28T17:34:51.199779+00:00",
+      "stage": "Impact",
+      "status": "ImpactMapped",
+      "message": "1 automations impacted"
+    },
+    {
+      "timestamp": "2026-06-28T17:34:51.199779+00:00",
+      "stage": "Remediation",
+      "status": "RemediationPlanned",
+      "message": "rule_config_patch"
+    },
+    {
+      "timestamp": "2026-06-28T17:34:51.201302+00:00",
+      "stage": "Patch",
+      "status": "PatchGenerated",
+      "message": "Coding agent patch applied"
+    },
+    {
+      "timestamp": "2026-06-28T17:34:51.203312+00:00",
+      "stage": "Validation",
+      "status": "ValidationRunning",
+      "message": "Running regression tests"
+    },
+    {
+      "timestamp": "2026-06-28T17:34:51.204820+00:00",
+      "stage": "Validation",
+      "status": "ValidationPassed",
+      "message": "3/3 passed"
+    },
+    {
+      "timestamp": "2026-06-28T17:34:51.208094+00:00",
+      "stage": "Deployment",
+      "status": "Staged",
+      "message": "Staged successfully"
+    },
+    {
+      "timestamp": "2026-06-28T17:34:51.211734+00:00",
+      "stage": "Audit",
+      "status": "AuditGenerated",
+      "message": "Evidence pack generated"
+    },
+    {
+      "timestamp": "2026-06-28T17:34:51.211734+00:00",
+      "stage": "Closure",
+      "status": "Closed",
+      "message": "Case closed successfully"
+    }
+  ],
+  "intake": {
+    "title": "Policy change update",
+    "domain": "tax_gst",
+    "deadline": "2026-07-01",
+    "case_priority": "Medium",
+    "owner": "TaxOps",
+    "source_type": "email",
+    "received_at": "2026-06-28T17:34:51.196233+00:00",
+    "summary": "New policy change requires automation remediation for impacted bots and rules. Domain detected: tax_gst.",
+    "status": "IntakeParsed",
+    "case_id": "DOP-2026-TAX"
+  },
+  "title": "Policy change update",
+  "domain": "tax_gst",
+  "deadline": "2026-07-01",
+  "owner": "TaxOps",
+  "obligations": {
+    "domain": "tax_gst",
+    "obligations": [
+      {
+        "id": "OBL-TX-001",
+        "text": "Revenue above INR 2,000,000 mandates GST registration.",
+        "rule_type": "threshold",
+        "severity": "High",
+        "confidence": 0.94
+      },
+      {
+        "id": "OBL-TX-002",
+        "text": "Interstate B2B supplies require IGST.",
+        "rule_type": "routing",
+        "severity": "Medium",
+        "confidence": 0.87
+      }
+    ],
+    "status": "ObligationsExtracted"
+  },
+  "impact": {
+    "case_domain": "tax_gst",
+    "policy_keywords_matched": [
+      "gst",
+      "tax"
+    ],
+    "impacted_automations": [
+      {
+        "automation_id": "AUTO-006",
+        "name": "GSTComplianceBot",
+        "owner": "TaxOps",
+        "impact_reason": "Process domain tax_gst matches policy domain tax_gst.",
+        "risk_level": "High",
+        "recommended_patch_files": [
+          "rules/tax_policy.yaml",
+          "tests/test_tax_policy.py"
+        ]
+      }
+    ],
+    "risk_score": 30,
+    "risk_level": "Medium"
+  },
+  "risk_score": 30,
+  "risk_level": "Medium",
+  "remediation": {
+    "remediation_type": "rule_config_patch",
+    "files_to_patch": [
+      "rules/tax_policy.yaml",
+      "tests/test_tax_policy.py"
+    ],
+    "validation_plan": [
+      "high volume customer routes to enhanced KYC",
+      "high country risk customer routes to enhanced KYC",
+      "low risk customer continues normal onboarding",
+      "missing documents creates exception"
+    ],
+    "deployment_path": "staging_first",
+    "human_review_required": false,
+    "status": "RemediationPlanned"
+  },
+  "patch_summary": "# Patch Summary \u2014 DOP-2026-TAX\n\n**Domain:** tax_gst\n**Coding agent:** Codex / Grok Build\n**Date:** 2026-06-28\n\n## Files changed\n\n- `rules/tax_policy.yaml`\n- `tests/test_tax_policy.py`\n\n## Validation\n\n- Rules: `rules/tax_policy.yaml`\n- Tests: `tests/test_tax_policy.py`\n- Command: `python -m pytest -q`\n\n## UiPath CLI\n\nUse `uip skills install --agent codex --local` when CLI credentials available.",
+  "validation": {
+    "status": "Passed",
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "report_path": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-TAX\\test_report.json",
+    "scenarios": [
+      {
+        "name": "registration_required",
+        "passed": true,
+        "expected": {
+          "check": "domain_rule"
+        },
+        "actual": {
+          "action": "mandatory_registration",
+          "registration_required": true,
+          "reasons": [
+            "revenue_above_threshold"
+          ]
+        }
+      },
+      {
+        "name": "interstate_b2b",
+        "passed": true,
+        "expected": {
+          "check": "domain_rule"
+        },
+        "actual": {
+          "action": "igst_applicable",
+          "tax_rate": 18,
+          "reasons": [
+            "interstate_b2b"
+          ]
+        }
+      },
+      {
+        "name": "standard",
+        "passed": true,
+        "expected": {
+          "check": "domain_rule"
+        },
+        "actual": {
+          "action": "standard_gst",
+          "tax_rate": 18,
+          "reasons": [
+            "standard_domestic"
+          ]
+        }
+      }
+    ]
+  },
+  "risk_route": {
+    "risk_score": 30,
+    "risk_level": "Medium",
+    "route": "auto_stage_notify",
+    "reason": "Medium-risk change auto-staged with owner notification. All regression tests passed.",
+    "domain": "tax_gst"
+  },
+  "deployment": {
+    "status": "Staged",
+    "deployment_mode": "mock",
+    "staged_at": "2026-06-28T17:34:51.208094+00:00",
+    "environment": "DeltaOps.Staging",
+    "orchestrator_assets": {
+      "KYC_RULE_VERSION": "1.0.0",
+      "KYC_MONTHLY_VOLUME_THRESHOLD_INR": 0,
+      "DeltaOps.DeploymentMode": "mock"
+    },
+    "tickets": {
+      "jira": {
+        "key": "CHG-4821",
+        "summary": "Stage KYC policy v1.0.0 \u2014 threshold INR 0",
+        "status": "Ready for staging"
+      },
+      "servicenow": {
+        "number": "CHG004821",
+        "state": "Scheduled"
+      }
+    },
+    "notifications": [
+      {
+        "channel": "slack",
+        "message": "KYC policy v1.0.0 staged. Threshold: INR 0."
+      },
+      {
+        "channel": "teams",
+        "message": "DeltaOps: KYC remediation staged for OnboardingOps review."
+      }
+    ],
+    "orchestrator": {
+      "system": "orchestrator",
+      "folder": "DeltaOps",
+      "assets_updated": {
+        "KYC_RULE_VERSION": "1.0.0",
+        "KYC_MONTHLY_VOLUME_THRESHOLD_INR": 0,
+        "DeltaOps.Environment": "Staging",
+        "DeltaOps.DeploymentMode": "mock",
+        "DeltaOps.RiskThresholds": "{\"high\": 50, \"critical\": 80}"
+      },
+      "updated_at": "2026-06-28T17:34:51.208094+00:00",
+      "status": "success"
+    },
+    "integrations": {
+      "jira": {
+        "system": "jira",
+        "key": "CHG-TAX",
+        "summary": "Policy change update",
+        "priority": "Medium",
+        "status": "Ready for staging",
+        "url": "https://jira.example.com/browse/CHG-TAX",
+        "created_at": "2026-06-28T17:34:51.208094+00:00"
+      },
+      "servicenow": {
+        "system": "servicenow",
+        "number": "CHG002026TAX",
+        "short_description": "Policy change update",
+        "state": "Scheduled",
+        "url": "https://servicenow.example.com/nav_to.do?uri=change_request.do?sys_id=2026TAX",
+        "created_at": "2026-06-28T17:34:51.208094+00:00"
+      },
+      "slack": {
+        "system": "slack",
+        "channel": "#compliance-ops",
+        "message": "Case DOP-2026-TAX staged: Policy change update",
+        "delivered_at": "2026-06-28T17:34:51.208094+00:00",
+        "status": "sent"
+      },
+      "teams": {
+        "system": "teams",
+        "channel": "OnboardingOps",
+        "message": "DeltaOps: Policy change update ready in staging",
+        "delivered_at": "2026-06-28T17:34:51.208094+00:00",
+        "status": "sent"
+      },
+      "github_pr": {
+        "system": "github",
+        "repo": "deltaops",
+        "branch": "codex-kyc-policy-patch",
+        "pr_number": 42,
+        "title": "[DOP-2026-TAX] Policy remediation patch",
+        "files_changed": [
+          "rules/tax_policy.yaml",
+          "tests/test_tax_policy.py"
+        ],
+        "url": "https://github.com/example/deltaops/pull/42",
+        "status": "open",
+        "created_at": "2026-06-28T17:34:51.208094+00:00"
+      }
+    },
+    "release_note": "Staged tax_gst policy v1.0.0 for case DOP-2026-TAX"
+  },
+  "audit_pack": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-TAX\\audit_evidence_pack.md",
+  "artifacts": {
+    "audit_evidence_pack": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-TAX\\audit_evidence_pack.md",
+    "codex_patch_summary": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-TAX\\codex_patch_summary.md",
+    "deployment_status": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-TAX\\deployment_status.json",
+    "impact_result": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-TAX\\impact_result.json",
+    "intake_result": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-TAX\\intake_result.json",
+    "obligations": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-TAX\\obligations.json",
+    "release_note": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-TAX\\release_note.json",
+    "remediation_plan": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-TAX\\remediation_plan.json",
+    "risk_route": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-TAX\\risk_route.json",
+    "test_report": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-TAX\\test_report.json"
+  },
+  "updated_at": "2026-06-28T17:34:51.212749+00:00"
+}

@@ -1,0 +1,287 @@
+{
+  "case_id": "DOP-2026-HC",
+  "created_at": "2026-06-28T17:34:51.277684+00:00",
+  "status": "HumanReviewRequired",
+  "raw_policy_text": "Healthcare Prior Authorization Update \u2014 Effective 2026-10-01\n\nMedical procedures costing above INR 50,000 require prior authorization.\nExperimental procedures require clinical review regardless of cost.\n\nOwner: ClinicalOps\nDomain: healthcare_prior_auth",
+  "source_type": "email",
+  "source_name": "ClinicalOps",
+  "retry_count": 0,
+  "history": [
+    {
+      "timestamp": "2026-06-28T17:34:51.277684+00:00",
+      "stage": "Intake",
+      "status": "New",
+      "message": "Case created"
+    },
+    {
+      "timestamp": "2026-06-28T17:34:51.277684+00:00",
+      "stage": "Intake",
+      "status": "IntakeParsed",
+      "message": "Parsed: Policy change update"
+    },
+    {
+      "timestamp": "2026-06-28T17:34:51.278193+00:00",
+      "stage": "Obligations",
+      "status": "ObligationsExtracted",
+      "message": "1 obligations extracted"
+    },
+    {
+      "timestamp": "2026-06-28T17:34:51.281722+00:00",
+      "stage": "Impact",
+      "status": "ImpactMapped",
+      "message": "1 automations impacted"
+    },
+    {
+      "timestamp": "2026-06-28T17:34:51.281722+00:00",
+      "stage": "Remediation",
+      "status": "RemediationPlanned",
+      "message": "rule_config_patch"
+    },
+    {
+      "timestamp": "2026-06-28T17:34:51.281722+00:00",
+      "stage": "Patch",
+      "status": "PatchGenerated",
+      "message": "Coding agent patch applied"
+    },
+    {
+      "timestamp": "2026-06-28T17:34:51.283732+00:00",
+      "stage": "Validation",
+      "status": "ValidationRunning",
+      "message": "Running regression tests"
+    },
+    {
+      "timestamp": "2026-06-28T17:34:51.286280+00:00",
+      "stage": "Validation",
+      "status": "ValidationPassed",
+      "message": "3/3 passed"
+    },
+    {
+      "timestamp": "2026-06-28T17:34:51.287276+00:00",
+      "stage": "Governance",
+      "status": "HumanReviewRequired",
+      "message": "Customer-facing regulated KYC automation changed and all tests passed, but compliance approval is required before staging. All regression tests passed."
+    }
+  ],
+  "intake": {
+    "title": "Policy change update",
+    "domain": "healthcare_prior_auth",
+    "deadline": "2026-10-01",
+    "case_priority": "Medium",
+    "owner": "ClinicalOps",
+    "source_type": "email",
+    "received_at": "2026-06-28T17:34:51.277684+00:00",
+    "summary": "New policy change requires automation remediation for impacted bots and rules. Domain detected: healthcare_prior_auth.",
+    "status": "IntakeParsed",
+    "case_id": "DOP-2026-HC"
+  },
+  "title": "Policy change update",
+  "domain": "healthcare_prior_auth",
+  "deadline": "2026-10-01",
+  "owner": "ClinicalOps",
+  "obligations": {
+    "domain": "healthcare_prior_auth",
+    "obligations": [
+      {
+        "id": "OBL-HC-001",
+        "text": "Procedures above INR 50,000 require prior authorization.",
+        "rule_type": "threshold",
+        "severity": "High",
+        "confidence": 0.92
+      }
+    ],
+    "status": "ObligationsExtracted"
+  },
+  "impact": {
+    "case_domain": "healthcare_prior_auth",
+    "policy_keywords_matched": [
+      "prior authorization",
+      "healthcare",
+      "medical",
+      "clinical"
+    ],
+    "impacted_automations": [
+      {
+        "automation_id": "AUTO-008",
+        "name": "PriorAuthAgent",
+        "owner": "ClinicalOps",
+        "impact_reason": "Process domain healthcare_prior_auth matches policy domain healthcare_prior_auth.",
+        "risk_level": "High",
+        "recommended_patch_files": [
+          "rules/healthcare_policy.yaml",
+          "tests/test_healthcare_policy.py"
+        ]
+      }
+    ],
+    "risk_score": 55,
+    "risk_level": "High"
+  },
+  "risk_score": 55,
+  "risk_level": "High",
+  "remediation": {
+    "remediation_type": "rule_config_patch",
+    "files_to_patch": [
+      "rules/healthcare_policy.yaml",
+      "tests/test_healthcare_policy.py"
+    ],
+    "validation_plan": [
+      "high volume customer routes to enhanced KYC",
+      "high country risk customer routes to enhanced KYC",
+      "low risk customer continues normal onboarding",
+      "missing documents creates exception"
+    ],
+    "deployment_path": "staging_first",
+    "human_review_required": true,
+    "status": "RemediationPlanned"
+  },
+  "patch_summary": "# Patch Summary \u2014 DOP-2026-HC\n\n**Domain:** healthcare_prior_auth\n**Coding agent:** Codex / Grok Build\n**Date:** 2026-06-28\n\n## Files changed\n\n- `rules/healthcare_policy.yaml`\n- `tests/test_healthcare_policy.py`\n\n## Validation\n\n- Rules: `rules/healthcare_policy.yaml`\n- Tests: `tests/test_healthcare_policy.py`\n- Command: `python -m pytest -q`\n\n## UiPath CLI\n\nUse `uip skills install --agent codex --local` when CLI credentials available.",
+  "validation": {
+    "status": "Passed",
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "report_path": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-HC\\test_report.json",
+    "scenarios": [
+      {
+        "name": "auto",
+        "passed": true,
+        "expected": {
+          "check": "domain_rule"
+        },
+        "actual": {
+          "action": "auto_approve",
+          "auto_approved": true,
+          "reasons": [
+            "routine_procedure"
+          ]
+        }
+      },
+      {
+        "name": "prior_auth",
+        "passed": true,
+        "expected": {
+          "check": "domain_rule"
+        },
+        "actual": {
+          "action": "prior_auth_required",
+          "prior_auth_required": true,
+          "reasons": [
+            "cost_above_threshold"
+          ]
+        }
+      },
+      {
+        "name": "experimental",
+        "passed": true,
+        "expected": {
+          "check": "domain_rule"
+        },
+        "actual": {
+          "action": "clinical_review",
+          "review_required": true,
+          "reasons": [
+            "experimental_procedure"
+          ]
+        }
+      }
+    ]
+  },
+  "risk_route": {
+    "risk_score": 55,
+    "risk_level": "High",
+    "route": "human_review_required",
+    "reason": "Customer-facing regulated KYC automation changed and all tests passed, but compliance approval is required before staging. All regression tests passed.",
+    "domain": "healthcare_prior_auth"
+  },
+  "human_task": {
+    "task_id": "HT-DOP-2026-HC",
+    "reviewer_role": "Compliance Lead",
+    "fields": {
+      "policy_summary": "New policy change requires automation remediation for impacted bots and rules. Domain detected: healthcare_prior_auth.",
+      "obligations": [
+        {
+          "id": "OBL-HC-001",
+          "text": "Procedures above INR 50,000 require prior authorization.",
+          "rule_type": "threshold",
+          "severity": "High",
+          "confidence": 0.92
+        }
+      ],
+      "impacted_automations": [
+        {
+          "automation_id": "AUTO-008",
+          "name": "PriorAuthAgent",
+          "owner": "ClinicalOps",
+          "impact_reason": "Process domain healthcare_prior_auth matches policy domain healthcare_prior_auth.",
+          "risk_level": "High",
+          "recommended_patch_files": [
+            "rules/healthcare_policy.yaml",
+            "tests/test_healthcare_policy.py"
+          ]
+        }
+      ],
+      "files_changed": [
+        "rules/healthcare_policy.yaml",
+        "tests/test_healthcare_policy.py"
+      ],
+      "test_result": {
+        "status": "Passed",
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "report_path": "C:\\Users\\Admin\\Downloads\\uipath\\outputs\\DOP-2026-HC\\test_report.json",
+        "scenarios": [
+          {
+            "name": "auto",
+            "passed": true,
+            "expected": {
+              "check": "domain_rule"
+            },
+            "actual": {
+              "action": "auto_approve",
+              "auto_approved": true,
+              "reasons": [
+                "routine_procedure"
+              ]
+            }
+          },
+          {
+            "name": "prior_auth",
+            "passed": true,
+            "expected": {
+              "check": "domain_rule"
+            },
+            "actual": {
+              "action": "prior_auth_required",
+              "prior_auth_required": true,
+              "reasons": [
+                "cost_above_threshold"
+              ]
+            }
+          },
+          {
+            "name": "experimental",
+            "passed": true,
+            "expected": {
+              "check": "domain_rule"
+            },
+            "actual": {
+              "action": "clinical_review",
+              "review_required": true,
+              "reasons": [
+                "experimental_procedure"
+              ]
+            }
+          }
+        ]
+      },
+      "risk_score": 55,
+      "risk_reason": "Customer-facing regulated KYC automation changed and all tests passed, but compliance approval is required before staging. All regression tests passed."
+    },
+    "actions": [
+      "Approve staging",
+      "Reject patch",
+      "Escalate"
+    ]
+  },
+  "updated_at": "2026-06-28T17:34:51.287276+00:00"
+}
