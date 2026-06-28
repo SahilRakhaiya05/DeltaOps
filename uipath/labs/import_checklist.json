@@ -1,0 +1,90 @@
+{
+  "playbook": "docs/LABS_IMPORT_PLAYBOOK.md",
+  "labsForm": "https://forms.office.com/e/uZBc5TezXA",
+  "estimatedMinutes": 30,
+  "prerequisites": [
+    "uip login (Labs tenant)",
+    "uip skills install --local",
+    "DELTAOPS_API_URL set (ngrok or deployed API)"
+  ],
+  "steps": [
+    {
+      "id": 1,
+      "name": "Local verification",
+      "commands": ["npm run test", "npm run solution:validate"],
+      "done": false
+    },
+    {
+      "id": 2,
+      "name": "Data Fabric entities",
+      "artifacts": [
+        "uipath/data-fabric/entities/PolicyChangeCase.json",
+        "uipath/data-fabric/entities/Obligation.json",
+        "uipath/data-fabric/entities/AffectedAutomation.json",
+        "uipath/data-fabric/entities/PatchArtifact.json",
+        "uipath/data-fabric/entities/TestRun.json"
+      ],
+      "done": false
+    },
+    {
+      "id": 3,
+      "name": "Maestro Case publish",
+      "artifacts": ["uipath/maestro/caseplan.json"],
+      "studioWeb": true,
+      "done": false
+    },
+    {
+      "id": 4,
+      "name": "Agent Builder agents",
+      "artifacts": [
+        "agent_builder_prompts/change_intake_agent.md",
+        "agent_builder_prompts/obligation_extraction_agent.md",
+        "agent_builder_prompts/remediation_planner_agent.md",
+        "agent_builder_prompts/risk_router_agent.md",
+        "agent_builder_prompts/audit_evidence_agent.md"
+      ],
+      "done": false
+    },
+    {
+      "id": 5,
+      "name": "API Workflows",
+      "artifacts": [
+        "uipath/api-workflows/impact-mapping.json",
+        "uipath/api-workflows/validate-policy.json",
+        "uipath/api-workflows/deploy-staging.json"
+      ],
+      "done": false
+    },
+    {
+      "id": 6,
+      "name": "Coded agents deploy",
+      "commands": ["pip install -e uipath/coded-agents", "uip agent pack uipath/coded-agents"],
+      "done": false
+    },
+    {
+      "id": 7,
+      "name": "Action App",
+      "artifacts": ["uipath/action-apps/compliance_review_form.json"],
+      "done": false
+    },
+    {
+      "id": 8,
+      "name": "Orchestrator assets",
+      "artifacts": "orchestrator/assets/*.json",
+      "done": false
+    },
+    {
+      "id": 9,
+      "name": "Solution publish",
+      "commands": ["uip solution pack uipath/solution/DeltaOps.uipx", "uip solution publish"],
+      "done": false
+    },
+    {
+      "id": 10,
+      "name": "Smoke test KYC case",
+      "input": "sample_data/policy_change_examples/kyc_policy_update.txt",
+      "expectedStatus": "Closed",
+      "done": false
+    }
+  ]
+}
